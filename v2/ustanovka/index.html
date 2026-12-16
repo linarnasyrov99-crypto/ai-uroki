@@ -64,6 +64,10 @@
   .guide p:last-child, .guide ol:last-child, .guide ul:last-child { margin-bottom: 0; }
   .guide code { background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font: 600 14px/1.4 "JetBrains Mono", ui-monospace, monospace; }
   .note { margin: 12px 0; padding: 13px 16px; background: var(--soft); border-radius: 12px; font-size: 15px; }
+  details.trouble { margin-top: 14px; padding: 14px 16px; background: var(--code); border: 1px solid var(--line); border-radius: 14px; font-size: 15px; }
+  details.trouble summary { cursor: pointer; font-weight: 800; }
+  details.trouble ul { margin: 10px 0 0; padding-left: 20px; }
+  details.trouble li { margin-bottom: 6px; }
   .btn-link { display: inline-block; margin: 6px 8px 6px 0; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 800; font-size: 15px; text-decoration: none; }
   .done { margin-top: 18px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
   .done h4 { margin: 0 0 8px; font-size: 15px; }
@@ -108,7 +112,13 @@
 
   <div class="progress"><span id="ptext">Пройдено 0%</span><div class="bar"><i id="pbar"></i></div></div>
   <main>
-<section class="step" id="s1"><div class="num">1</div><div class="body"><p class="tag">Подготовка</p><h2>Создай рабочую папку</h2><p class="lead">Одна общая папка для всех уроков и проектов курса.</p><div class="guide">
+<section class="step" id="s1"><div class="num">1</div><div class="body"><p class="tag">Подготовка</p><h2>Зарубежная карта и рабочая папка</h2><p class="lead">Если нет иностранной карты — оформи виртуальную, затем создай одну общую папку для всех уроков курса.</p><div class="guide">
+      <h3>1. Зарубежная карта (если её ещё нет)</h3>
+      <p>Карты российских банков не подходят ни для ChatGPT (Codex), ни для Google AI Pro (Gemini).</p>
+      <p>Если зарубежной карты нет — её можно оформить через сервис <b>«Плати по миру»</b> (обслуживание ~4 000 ₽ в год). По ссылке-приглашению дают <b>5 $ бесплатно на карту</b>:</p>
+      <p><a class="btn-link" href="https://platipomiru.com/?code=SW3E45T1" target="_blank" rel="noopener">Оформить карту «Плати по миру» (+5 $ бонус) ↗</a></p>
+      <div class="note">Также понадобится рабочий <b>VPN</b> (страна не Россия) и, если сервис попросит подтвердить номер телефона, — сервис приёма SMS <a href="https://onlinesim.io/" target="_blank" rel="noopener">OnlineSIM</a>.</div>
+      <h3 style="margin-top:18px">2. Рабочая папка «ИИ»</h3>
       <div data-os="mac">
         <ol>
           <li>Открой <b>Finder</b> → папку <b>Документы</b>.</li>
@@ -122,49 +132,132 @@
         </ol>
       </div>
       <div class="note">Все правила, навыки и проекты курса будут жить внутри этой одной папки — ничего не потеряется.</div>
-    </div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s1-0"><span>В «Документах» создана рабочая папка «ИИ»</span></label></li></ul></div></div></section>
-<section class="step" id="s2"><div class="num">2</div><div class="body"><p class="tag">Выбор агента</p><h2>Установи Codex или Gemini</h2><p class="lead">Выбери инструмент, с которого начинаешь обучение (позже в курсе можно подключить оба).</p><div class="tabgroup"><div class="tabs" role="tablist"><button class="tab on" data-tab="u0-s2-codex" data-agent="codex" type="button" aria-selected="true">Codex</button><button class="tab" data-tab="u0-s2-gemini" data-agent="gemini" type="button" aria-selected="false">Gemini (Antigravity)</button></div><div class="pane on" id="u0-s2-codex"><div class="guide">
-      <h3>Установка Codex (подписка ChatGPT)</h3>
-      <p>Понадобится подписка <b>ChatGPT Plus</b> (или выше) и включённый VPN, если ты в РФ.</p>
-      <p><a class="btn-link" href="https://openai.com/codex/" target="_blank" rel="noopener">Открыть официальную страницу Codex ↗</a></p>
+    </div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s1-0"><span>Есть зарубежная карта и рабочий VPN</span></label></li><li><label><input type="checkbox" data-key="u0-s1-1"><span>В «Документах» создана рабочая папка «ИИ»</span></label></li></ul></div></div></section>
+<section class="step" id="s2"><div class="num">2</div><div class="body"><p class="tag">Выбор агента</p><h2>Установи Codex или Gemini</h2><p class="lead">Codex ставится быстрее и проще; для Gemini нужен чистый браузер AdsPower и зарубежный Google-аккаунт.</p><div class="tabgroup"><div class="tabs" role="tablist"><button class="tab on" data-tab="u0-s2-codex" data-agent="codex" type="button" aria-selected="true">Codex (ChatGPT)</button><button class="tab" data-tab="u0-s2-gemini" data-agent="gemini" type="button" aria-selected="false">Gemini (Antigravity)</button></div><div class="pane on" id="u0-s2-codex"><div class="guide">
+      <h3>Установка Codex (ChatGPT) — быстрее и проще</h3>
+      <ol>
+        <li>Включи рабочий <b>VPN</b> (страна не Россия).</li>
+        <li>Зарегистрируйся или войди в <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> и оплати подписку <b>Plus (20 $/мес)</b> или <b>Pro (100 $/мес)</b> зарубежной картой (если карты нет — оформи через <a href="https://platipomiru.com/?code=SW3E45T1" target="_blank" rel="noopener">«Плати по миру»</a>).</li>
+        <li>Если при регистрации попросит номер телефона — прими SMS через <a href="https://onlinesim.io/" target="_blank" rel="noopener">OnlineSIM</a>.</li>
+        <li>Скачай десктопное приложение <b>Codex</b> с официального сайта:
+          <p><a class="btn-link" href="https://openai.com/codex/" target="_blank" rel="noopener">Скачать Codex ↗</a></p>
+        </li>
+      </ol>
       <div data-os="mac">
-        <ol>
-          <li>Скачай приложение <b>Codex</b> для macOS.</li>
-          <li>Открой скачанный файл <code>.dmg</code>, перетащи Codex в <b>Программы (Applications)</b> и запусти оттуда.</li>
-          <li>Войди в свой аккаунт ChatGPT.</li>
-          <li>Нажми «Открыть папку / проект» и выбери <code>Документы → ИИ</code>.</li>
+        <ol start="5">
+          <li>Открой скачанный <code>.dmg</code>, перетащи приложение в <b>Программы (Applications)</b> и запусти оттуда.</li>
+          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>Документы → ИИ</code>.</li>
         </ol>
       </div>
       <div data-os="win" hidden>
-        <ol>
-          <li>Скачай установщик <b>Codex</b> для Windows с официальной страницы.</li>
+        <ol start="5">
           <li>Запусти установщик из «Загрузок» и пройди установку до конца.</li>
-          <li>Войди в свой аккаунт ChatGPT.</li>
-          <li>Открой рабочую папку <code>Документы → ИИ</code>.</li>
+          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>Документы → ИИ</code>.</li>
         </ol>
       </div>
     </div></div><div class="pane" id="u0-s2-gemini"><div class="guide">
-      <h3>Установка Gemini (режим Antigravity)</h3>
-      <p>Понадобится аккаунт Google с подпиской <b>Google AI Pro</b> (или выше) и рабочий VPN.</p>
-      <div class="note">Если нужен новый зарубежный Google-аккаунт: создай его в отдельном профиле браузера с VPN, сразу выбери адрес <code>@gmail.com</code>, добавь резервную почту и оформи Google AI Pro.</div>
-      <p><a class="btn-link" href="https://gemini.google/desktop/" target="_blank" rel="noopener">Скачать Gemini для компьютера ↗</a></p>
-      <div data-os="mac">
-        <ol>
-          <li>Для Mac нужен процессор <b>Apple Silicon (M1–M4)</b> и <b>macOS 15+</b>. Скачай установщик Gemini.</li>
-          <li>Перетащи Gemini в <b>Программы (Applications)</b> и запусти.</li>
-          <li>Войди в аккаунт Google с подпиской AI Pro.</li>
-          <li>В верхней панели переключись в режим <b>Antigravity</b> (или нажми <code>⇧⌘A</code>) и выбери рабочую папку <code>Документы → ИИ</code>.</li>
-        </ol>
-      </div>
-      <div data-os="win" hidden>
-        <ol>
-          <li>Скачай установщик Gemini для Windows со страницы загрузки.</li>
-          <li>Открой установщик из «Загрузок» и пройди установку.</li>
-          <li>Войди в аккаунт Google с подпиской AI Pro.</li>
-          <li>Открой режим <b>Antigravity</b> и укажи рабочую папку <code>Документы → ИИ</code>.</li>
-        </ol>
-      </div>
-    </div></div></div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s2-0"><span>Агент установлен, выполнен вход в аккаунт и открыта папка «Документы → ИИ»</span></label></li></ul></div></div></section>
+      <h3>Установка Gemini (Antigravity) из России</h3>
+      <p>Установка Gemini сложнее, чем Codex: нужен отдельный чистый браузер и зарубежный Google-аккаунт. Закладывай 1–2 часа и иди строго по шагам.</p>
+      <p><a class="btn-link" href="gemini-antigravity-guide.pdf" download>Скачать подробный PDF-гайд со скриншотами ↓</a></p>
+      <div class="note"><b>Уже есть любой кодер-агент (Codex, Claude и т. п.)?</b> Скопируй промт ниже и вставь ему — он проведёт тебя по установке шаг за шагом и не будет сбивать «упрощениями» вроде обычного Chrome.</div><div class="prompt"><button class="copy" data-for="u0-gemini-agent" type="button">Скопировать промт</button><pre id="u0-gemini-agent">Проведи меня шаг за шагом по установке Gemini (Antigravity) из России. Я не программист: пиши по-русски, коротко, простыми словами и с точными названиями кнопок.
+
+ЖЁСТКИЕ ОГРАНИЧЕНИЯ (нарушать нельзя):
+1. Ведёшь меня СТРОГО по маршруту ниже — шаг за шагом, без пропусков, без «упрощений» и без альтернативных схем.
+2. ЗАПРЕЩЕНО предлагать обходные или «более простые» варианты:
+   - НЕЛЬЗЯ говорить «можно через обычный Google Chrome / Safari / инкогнито» — нужен строго AdsPower + SunBrowser.
+   - НЕЛЬЗЯ говорить «можно просто включить VPN без AdsPower и прокси».
+   - НЕЛЬЗЯ предлагать использовать мой старый или российский Google-аккаунт — нужен строго новый аккаунт и новая почта @gmail.com.
+   - НЕЛЬЗЯ предлагать Турцию («там дешевле») — Турция в списке исключений Antigravity.
+   - НЕЛЬЗЯ предлагать пробный период (trial) или тариф AI Plus — нужна строго платная подписка Google AI Pro (~20 $ / 21,99 €).
+   - НЕЛЬЗЯ пропускать шаг с переключением SunBrowser браузером по умолчанию до входа в приложение Gemini.
+   Даже если ты считаешь, что «можно проще», — это запрещено. Работает только этот маршрут.
+3. Выдавай строго ОДИН шаг за сообщение. После каждого шага остановись, назови короткое условие «Готово, когда…» и жди мой ответ или скриншот. Не переходи к следующему шагу, пока текущий не подтверждён.
+4. Безопасность: никогда не проси прислать пароли, номер карты, CVC, коды из SMS, логин и пароль от прокси. Всё это я ввожу сам.
+
+МАРШРУТ (иди строго от шага 0 до шага 8):
+
+Шаг 0. Карта, VPN и выбор страны
+- Уточни мою ОС (Mac или Windows) и есть ли у меня зарубежная карта.
+- Если зарубежной карты нет — дай ссылку на сервис «Плати по миру» (~4 000 ₽ в год, по ссылке дают 5 $ бесплатно на карту): https://platipomiru.com/?code=SW3E45T1
+- Выбери со мной страну аккаунта: НЕ Россия и НЕ Турция (лучше Европа — например, Франция, Нидерланды, Германия — или страна карты).
+- Готово, когда: определена ОС, есть план по карте и выбрана разрешённая страна.
+
+Шаг 1. Установка AdsPower
+- Скачать с https://www.adspower.com/download (бесплатного тарифа Free хватает) и войти в аккаунт AdsPower.
+- Объясни, что браузер SunBrowser уже встроен внутри AdsPower, отдельно его ставить не нужно.
+- Готово, когда: открыт AdsPower и видна кнопка «Новый профиль».
+
+Шаг 2. Покупка прокси на Proxy6
+- Купить на https://proxy6.net/ индивидуальный IPv4 прокси выбранной страны на неделю (или месяц).
+- Записать у себя 4 параметра: Хост (IP), Порт SOCKS5, Логин, Пароль (в чат не слать).
+- Готово, когда: у меня на руках есть все 4 параметра прокси.
+
+Шаг 3. Настройка профиля SunBrowser в AdsPower
+- Новый профиль → браузер SunBrowser → моя ОС (macOS для Mac / Windows для Windows) → Прокси: Socks5 (вставить хост, порт SOCKS5, логин, пароль) → нажать «Проверить прокси» → WebRTC: «Подмена» → справа «Новый отпечаток» → OK → нажать «Открыть».
+- Готово, когда: «Проверить прокси» показал зелёную галочку и нужную страну, и окно SunBrowser открылось.
+
+Шаг 4. Проверка страны у Google (до регистрации!)
+- В открытом SunBrowser зайти на google.com, прокрутить в самый низ и посмотреть страну слева внизу.
+- Стоп-правило: если страна не та (или РФ/Турция) — НЕ регистрировать аккаунт, а попросить у поддержки прокси заменить IP и проверить снова.
+- Готово, когда: внизу google.com написана нужная страна.
+
+Шаг 5. Регистрация нового аккаунта Google
+- В том же SunBrowser: Войти → Создать аккаунт → Для личного использования.
+- Настоящие имя и фамилия латиницей (как на карте) и настоящая дата рождения (18+ для проверки возраста). Создать НОВУЮ почту @gmail.com.
+- Если просит номер телефона — принять SMS через OnlineSIM (https://onlinesim.io/) или пройти проверку через приложение Google / YouTube на телефоне с включённым VPN.
+- После создания проверить policies.google.com/terms — строка «Версия для страны» должна совпадать со страной шага 4.
+- Рекомендовать добавить зарубежную резервную почту (например, бесплатный ящик на proton.me).
+- Готово, когда: новый аккаунт создан, «Версия для страны» нужная.
+
+Шаг 6. Покупка платной подписки Google AI Pro
+- В SunBrowser открыть one.google.com/about/plans, проверить, что справа вверху новый аккаунт.
+- Выбрать строго платную подписку Google AI Pro (~20 $ / 21,99 € в месяц) — НЕ AI Plus и НЕ пробный период. Оплатить зарубежной картой.
+- Готово, когда: на one.google.com написано «Текущий план: Google AI Pro».
+
+Шаг 7. Десктопное приложение Gemini и вход через SunBrowser
+- Скачать десктопное приложение Gemini с https://gemini.google/desktop/ (на Mac нужен Apple Silicon M1+ и macOS 15+) и установить.
+- ОБЯЗАТЕЛЬНО до входа: назначить SunBrowser браузером по умолчанию (держа профиль AdsPower открытым!), чтобы авторизация из приложения открылась в SunBrowser, где уже выполнен вход в новый аккаунт:
+  - Mac: Системные настройки → Рабочий стол и Dock → Веб-браузер по умолчанию → SunBrowser.
+  - Windows: Параметры → Приложения → Приложения по умолчанию → SunBrowser.
+- Нажать «Войти» в приложении Gemini, выбрать новый аккаунт, пройти проверку возраста (18+, селфи или документ) и принять условия.
+- После успешного входа вернуть обычный браузер по умолчанию.
+- Готово, когда: в приложении Gemini выполнен вход в новый аккаунт со значком PRO, обычный браузер возвращён.
+
+Шаг 8. Проверка Antigravity и модели Gemini 4 Neon
+- В приложении Gemini открыть режим Antigravity (на Mac также ⇧⌘A).
+- Снять галочку «Help us improve Antigravity» → Continue.
+- Открыть Settings → Models и проверить три вещи: написано «Your Plan: Google AI Pro», опция «Enable AI Credit Overages» выключена, а в списке моделей доступна Gemini 4 Neon.
+- Готово, когда: Antigravity открыт, виден план Google AI Pro и модель Gemini 4 Neon отвечает.
+
+Начни сейчас с Шага 0: задай только один короткий вопрос про мою систему (Mac/Windows) и наличие зарубежной карты.</pre></div>
+      <h3 style="margin-top:20px">Пошаговая инструкция (если идёшь сам)</h3>
+      <ol>
+        <li><b>Выбери страну аккаунта (не Турцию!).</b> Турция в списке исключений Antigravity — там режут лимиты. Лучше брать страну Европы (например, Франция, Нидерланды, Германия) или страну своей карты.</li>
+        <li><b>Установи AdsPower</b> (<a href="https://www.adspower.com/download" target="_blank" rel="noopener">adspower.com/download ↗</a>) и зарегистрируйся — бесплатного тарифа Free достаточно. Внутри профилей уже встроен браузер <b>SunBrowser</b>, ставить его отдельно не нужно.</li>
+        <li><b>Купи прокси на Proxy6 на неделю</b> (<a href="https://proxy6.net/" target="_blank" rel="noopener">proxy6.net ↗</a> — индивидуальный IPv4 выбранной страны; при желании можно на месяц). Выпиши 4 параметра: <code>Хост (IP)</code>, <code>Порт SOCKS5</code>, <code>Логин</code> и <code>Пароль</code>.</li>
+        <li><b>Настрой профиль SunBrowser в AdsPower:</b> нажми «Новый профиль» → браузер <b>SunBrowser</b> → твоя ОС (<span data-os="mac"><b>macOS</b></span><span data-os="win" hidden><b>Windows</b></span>) → Прокси <b>Socks5</b> (вставь хост, порт, логин, пароль) → нажми <b>Проверить прокси</b> (должна появиться зелёная галочка и нужная страна) → <b>WebRTC: Подмена</b> → «Новый отпечаток» → <b>OK</b> → нажми <b>Открыть</b>, чтобы запустить SunBrowser.</li>
+        <li><b>Проверь страну у Google до регистрации:</b> открой в SunBrowser <code>google.com</code> и прокрути в самый низ — слева внизу должна быть нужная страна (не РФ и не Турция). Если страна не та, попроси у поддержки прокси заменить IP и проверь снова.</li>
+        <li><b>Зарегистрируй новый аккаунт Google:</b> в том же окне SunBrowser нажми <i>Войти → Создать аккаунт → Для личного использования</i>. Введи настоящие имя и фамилию латиницей (как на карте) и настоящую дату рождения (18+ — понадобится для проверки возраста), создай <b>новую почту Gmail</b>. Если попросит номер телефона — используй <a href="https://onlinesim.io/" target="_blank" rel="noopener">OnlineSIM</a> (или подтверждение через приложение Google / YouTube на телефоне с VPN). Проверь на <code>policies.google.com/terms</code>, что «Версия для страны» нужная. Резервную почту лучше завести отдельно на <code>proton.me</code>.</li>
+        <li><b>Оплати Google AI Pro (~20 $ / 21,99 € в месяц):</b> открой <code>one.google.com/about/plans</code>, убедись, что справа сверху новый аккаунт, выбери <b>именно платную подписку Google AI Pro</b> (не AI Plus и не пробный период — в пробном режут модели Antigravity). Оплати зарубежной картой (если карты нет — <a href="https://platipomiru.com/?code=SW3E45T1" target="_blank" rel="noopener">«Плати по миру»</a>). Проверь, что на <code>one.google.com</code> написано <b>Текущий план: Google AI Pro</b>.</li>
+        <li><b>Скачай десктопное приложение Gemini и переключи браузер по умолчанию:</b>
+          <p style="margin-top:6px"><a class="btn-link" href="https://gemini.google/desktop/" target="_blank" rel="noopener">Скачать Gemini для компьютера ↗</a></p>
+          <span data-os="mac">На Mac нужен чип Apple Silicon (M1+) и macOS 15+. Перетащи Gemini в «Программы». <b>Перед авторизацией</b> зайди в <i>Системные настройки → Рабочий стол и Dock → Веб-браузер по умолчанию</i> и выбери <b>SunBrowser</b> (профиль в AdsPower держи открытым) — вход из приложения перекинет тебя в браузер, где ты уже вошёл в новый аккаунт.</span>
+          <span data-os="win" hidden>Запусти установщик из «Загрузок». <b>Перед авторизацией</b> зайди в <i>Параметры → Приложения → Приложения по умолчанию</i> и временно выбери <b>SunBrowser</b> (профиль в AdsPower держи открытым) — вход из приложения перекинет тебя в браузер, где ты уже вошёл в новый аккаунт.</span>
+          Войди в Gemini, при запросе подтверди возраст (селфи или документ) и прими условия. После входа верни свой обычный браузер по умолчанию.
+        </li>
+        <li><b>Открой режим Antigravity и проверь Gemini 4 Neon:</b> нажми <b>Antigravity</b> вверху окна Gemini (<span data-os="mac">или <code>⇧⌘A</code></span><span data-os="win" hidden>в верхней панели</span>), сними галочку <i>Help us improve Antigravity</i> → <b>Continue</b>. Открой <code>Settings → Models</code>: должно быть написано <b>Your Plan: Google AI Pro</b>, опция <b>Enable AI Credit Overages</b> должна быть выключена, а в списке моделей доступна <b>Gemini 4 Neon</b>. Открой рабочую папку <code>Документы → ИИ</code>.</li>
+      </ol>
+      <details class="trouble">
+        <summary>Если что-то пошло не так (частые проблемы)</summary>
+        <ul>
+          <li><b>Google внизу пишет не ту страну:</b> попроси у поддержки прокси заменить IP и проверь снова на <code>google.com</code> до регистрации.</li>
+          <li><b>В Antigravity написано «Starter Quota»:</b> проверь, что куплена именно платная подписка Pro (не пробная), подожди 10–15 минут и перезапусти приложение.</li>
+          <li><b>Ошибка 1040 в чате Gemini:</b> не приняты условия — открой <code>gemini.google.com</code> под новым аккаунтом и прими их.</li>
+          <li><b>Не проходит селфи на проверку возраста (18+):</b> повтори при хорошем свете или нажми «Что ещё можно сделать» → «Использовать удостоверение личности».</li>
+          <li><b>После оформления:</b> держи AdsPower и прокси до первого автопродления — они пригодятся, если Google запросит повторную проверку.</li>
+        </ul>
+      </details>
+    </div></div></div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s2-0"><span>Агент установлен, подписка активна, выполнен вход (в Gemini видна модель Gemini 4 Neon) и открыта папка «Документы → ИИ»</span></label></li></ul></div></div></section>
 <section class="step" id="s3"><div class="num">3</div><div class="body"><p class="tag">Контрольный тест</p><h2>Проверь первый запуск</h2><p class="lead">Убедимся, что агент подключён к рабочей папке и готов к уроку 1.</p><p class="why">🎯 Проверяем, что агент действительно видит твою папку и умеет создавать файлы.</p><div class="prompt"><button class="copy" data-for="u0-test" type="button">Скопировать промт</button><pre id="u0-test">В моей рабочей папке создай файл «Проверка.txt» и запиши в него одну строку: «Я готов к первому уроку». Покажи, где сохранился файл.</pre></div><div class="note">После ответа агента открой <code>Документы → ИИ</code> на компьютере, найди файл <b>Проверка.txt</b> и убедись, что внутри есть фраза «Я готов к первому уроку».</div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s3-0"><span>Файл «Проверка.txt» появился в папке «ИИ» с нужной фразой</span></label></li></ul></div></div></section>
   </main>
 <div class="next-bar"><p>Всё установлено и «Проверка.txt» на месте? Переходи к базе.</p><a class="btn-link" href="../urok-1/">Перейти к Уроку 1 — База →</a></div>
