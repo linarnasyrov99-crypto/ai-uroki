@@ -99,10 +99,10 @@
 <body>
 <div class="wrap">
   <header>
-    <nav class="nav"><a href="../ustanovka/" class="on">Установка</a><a href="../urok-1/">Урок 1</a><span class="soon" title="В разработке">Урок 2</span><span class="soon" title="В разработке">Урок 3</span><span class="soon" title="В разработке">Урок 4</span><span class="soon" title="В разработке">Урок 5</span><span class="soon" title="В разработке">Урок 6</span><span class="soon" title="В разработке">Урок 7</span><span class="soon" title="В разработке">Урок 8</span></nav>
+    <nav class="nav"><a data-slug="ustanovka" href="../ustanovka/" class="on">Установка</a><a data-slug="urok-1" href="../urok-1/">Урок 1</a><a data-slug="urok-2" href="../urok-2/">Урок 2 <span class="lk">🔒</span></a><a data-slug="urok-3" href="../urok-3/">Урок 3 <span class="lk">🔒</span></a><a data-slug="urok-4" href="../urok-4/">Урок 4 <span class="lk">🔒</span></a><a data-slug="urok-5" href="../urok-5/">Урок 5 <span class="lk">🔒</span></a><a data-slug="urok-6" href="../urok-6/">Урок 6 <span class="lk">🔒</span></a><a data-slug="urok-7" href="../urok-7/">Урок 7 <span class="lk">🔒</span></a><a data-slug="urok-8" href="../urok-8/">Урок 8 <span class="lk">🔒</span></a></nav>
     <span class="kicker">До урока 1 · Подготовка</span>
     <h1>Устанавливаем Codex или Gemini</h1>
-    <p class="intro">За 10 минут подготовишь рабочую папку, поставишь агента и проверишь, что он умеет работать с твоими файлами.</p>
+    <p class="intro">Подготовь рабочую папку workspace, поставь агента и проверь, что он умеет работать с твоими файлами.</p>
     <div class="os-bar"><span>Твой компьютер:</span><div class="tabs" role="group" aria-label="Выбор системы"><button class="tab on" data-os-btn="mac" aria-pressed="true" type="button">Mac</button><button class="tab" data-os-btn="win" aria-pressed="false" type="button">Windows</button></div></div>
     <div class="how">
       <h3>Как проходить</h3>
@@ -112,7 +112,7 @@
 
   <div class="progress"><span id="ptext">Пройдено 0%</span><div class="bar"><i id="pbar"></i></div></div>
   <main>
-<section class="step" id="s1"><div class="num">1</div><div class="body"><p class="tag">Подготовка</p><h2>Зарубежная карта и рабочая папка</h2><p class="lead">Если нет иностранной карты — оформи виртуальную, затем создай одну общую папку для всех уроков курса.</p><div class="guide">
+<section class="step" id="s1"><div class="num">1</div><div class="body"><p class="tag">Подготовка</p><h2>Зарубежная карта и рабочая папка</h2><p class="lead">Если нет иностранной карты — оформи виртуальную, затем создай одну общую папку workspace вне «Документов».</p><div class="guide">
       <h3>1. Зарубежная карта (если её ещё нет)</h3>
       <p>Карты российских банков не подходят ни для ChatGPT (Codex), ни для Google AI Pro (Gemini).</p>
       <p>Если зарубежной карты нет — её можно оформить через сервис <b>«Плати по миру»</b> (обслуживание ~4 000 ₽ в год). По ссылке-приглашению дают <b>5 $ бесплатно на карту</b>:</p>
@@ -146,13 +146,13 @@
       <div data-os="mac">
         <ol start="5">
           <li>Открой скачанный <code>.dmg</code>, перетащи приложение в <b>Программы (Applications)</b> и запусти оттуда.</li>
-          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
+          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>~/workspace</code>.</li>
         </ol>
       </div>
       <div data-os="win" hidden>
         <ol start="5">
           <li>Запусти установщик из «Загрузок» и пройди установку до конца.</li>
-          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
+          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>C:\workspace</code>.</li>
         </ol>
       </div>
     </div></div><div class="pane" id="u0-s2-gemini"><div class="guide">
@@ -232,33 +232,32 @@
 Начни сейчас с Шага 0: задай только один короткий вопрос про мою систему (Mac/Windows) и наличие зарубежной карты.</pre></div>
       <h3 style="margin-top:20px">Пошаговая инструкция (если идёшь сам)</h3>
       <ol>
-        <li><b>Выбери страну аккаунта (не Турцию!).</b> Турция в списке исключений Antigravity — там режут лимиты. Лучше брать страну Европы (например, Франция, Нидерланды, Германия) или страну своей карты.</li>
-        <li><b>Установи AdsPower</b> (<a href="https://www.adspower.com/download" target="_blank" rel="noopener">adspower.com/download ↗</a>) и зарегистрируйся — бесплатного тарифа Free достаточно. Внутри профилей уже встроен браузер <b>SunBrowser</b>, ставить его отдельно не нужно.</li>
-        <li><b>Купи прокси на Proxy6 на неделю</b> (<a href="https://proxy6.net/" target="_blank" rel="noopener">proxy6.net ↗</a> — индивидуальный IPv4 выбранной страны; при желании можно на месяц). Выпиши 4 параметра: <code>Хост (IP)</code>, <code>Порт SOCKS5</code>, <code>Логин</code> и <code>Пароль</code>.</li>
-        <li><b>Настрой профиль SunBrowser в AdsPower:</b> нажми «Новый профиль» → браузер <b>SunBrowser</b> → твоя ОС (<span data-os="mac"><b>macOS</b></span><span data-os="win" hidden><b>Windows</b></span>) → Прокси <b>Socks5</b> (вставь хост, порт, логин, пароль) → нажми <b>Проверить прокси</b> (должна появиться зелёная галочка и нужная страна) → <b>WebRTC: Подмена</b> → «Новый отпечаток» → <b>OK</b> → нажми <b>Открыть</b>, чтобы запустить SunBrowser.</li>
-        <li><b>Проверь страну у Google до регистрации:</b> открой в SunBrowser <code>google.com</code> и прокрути в самый низ — слева внизу должна быть нужная страна (не РФ и не Турция). Если страна не та, попроси у поддержки прокси заменить IP и проверь снова.</li>
-        <li><b>Зарегистрируй новый аккаунт Google:</b> в том же окне SunBrowser нажми <i>Войти → Создать аккаунт → Для личного использования</i>. Введи настоящие имя и фамилию латиницей (как на карте) и настоящую дату рождения (18+ — понадобится для проверки возраста), создай <b>новую почту Gmail</b>. Если попросит номер телефона — используй <a href="https://onlinesim.io/" target="_blank" rel="noopener">OnlineSIM</a> (или подтверждение через приложение Google / YouTube на телефоне с VPN). Проверь на <code>policies.google.com/terms</code>, что «Версия для страны» нужная. Резервную почту лучше завести отдельно на <code>proton.me</code>.</li>
-        <li><b>Оплати Google AI Pro (~20 $ / 21,99 € в месяц):</b> открой <code>one.google.com/about/plans</code>, убедись, что справа сверху новый аккаунт, выбери <b>именно платную подписку Google AI Pro</b> (не AI Plus и не пробный период — в пробном режут модели Antigravity). Оплати зарубежной картой (если карты нет — <a href="https://platipomiru.com/?code=SW3E45T1" target="_blank" rel="noopener">«Плати по миру»</a>). Проверь, что на <code>one.google.com</code> написано <b>Текущий план: Google AI Pro</b>.</li>
+        <li><b>Выбери страну аккаунта (не Турцию!).</b> Турция в списке исключений Antigravity — там режут лимиты. Лучше брать страну Европы (Франция, Нидерланды, Германия) или страну своей карты.</li>
+        <li><b>Установи AdsPower</b> (<a href="https://www.adspower.com/download" target="_blank" rel="noopener">adspower.com/download ↗</a>) и зарегистрируйся — бесплатного тарифа Free достаточно. Браузер <b>SunBrowser</b> уже встроен внутри AdsPower.</li>
+        <li><b>Купи прокси на Proxy6 на неделю</b> (<a href="https://proxy6.net/" target="_blank" rel="noopener">proxy6.net ↗</a> — индивидуальный IPv4 выбранной страны). Выпиши 4 параметра: <code>Хост (IP)</code>, <code>Порт SOCKS5</code>, <code>Логин</code> и <code>Пароль</code>.</li>
+        <li><b>Настрой профиль SunBrowser в AdsPower:</b> «Новый профиль» → браузер <b>SunBrowser</b> → твоя ОС (<span data-os="mac"><b>macOS</b></span><span data-os="win" hidden><b>Windows</b></span>) → Прокси <b>Socks5</b> → <b>Проверить прокси</b> (зелёная галочка и нужная страна) → <b>WebRTC: Подмена</b> → «Новый отпечаток» → <b>OK</b> → <b>Открыть</b>.</li>
+        <li><b>Проверь страну у Google до регистрации:</b> открой в SunBrowser <code>google.com</code> и прокрути в самый низ — слева внизу должна быть нужная страна (не РФ и не Турция).</li>
+        <li><b>Зарегистрируй новый аккаунт Google:</b> <i>Войти → Создать аккаунт → Для личного использования</i>. Настоящие имя и фамилия латиницей и настоящая дата рождения (18+), создай <b>новую почту Gmail</b>. Если попросит номер — <a href="https://onlinesim.io/" target="_blank" rel="noopener">OnlineSIM</a>. Проверь <code>policies.google.com/terms</code> («Версия для страны»). Резервную почту лучше завести на <code>proton.me</code>.</li>
+        <li><b>Оплати Google AI Pro (~20 $ / 21,99 € в месяц):</b> на <code>one.google.com/about/plans</code> выбери <b>именно платную подписку Google AI Pro</b> (не AI Plus и не пробный период). Оплати зарубежной картой.</li>
         <li><b>Скачай десктопное приложение Gemini и переключи браузер по умолчанию:</b>
           <p style="margin-top:6px"><a class="btn-link" href="https://gemini.google/desktop/" target="_blank" rel="noopener">Скачать Gemini для компьютера ↗</a></p>
-          <span data-os="mac">На Mac нужен чип Apple Silicon (M1+) и macOS 15+. Перетащи Gemini в «Программы». <b>Перед авторизацией</b> зайди в <i>Системные настройки → Рабочий стол и Dock → Веб-браузер по умолчанию</i> и выбери <b>SunBrowser</b> (профиль в AdsPower держи открытым) — вход из приложения перекинет тебя в браузер, где ты уже вошёл в новый аккаунт.</span>
-          <span data-os="win" hidden>Запусти установщик из «Загрузок». <b>Перед авторизацией</b> зайди в <i>Параметры → Приложения → Приложения по умолчанию</i> и временно выбери <b>SunBrowser</b> (профиль в AdsPower держи открытым) — вход из приложения перекинет тебя в браузер, где ты уже вошёл в новый аккаунт.</span>
-          Войди в Gemini, при запросе подтверди возраст (селфи или документ) и прими условия. После входа верни свой обычный браузер по умолчанию.
+          <span data-os="mac">На Mac нужен Apple Silicon (M1+) и macOS 15+. <b>Перед авторизацией</b> поставь <b>SunBrowser</b> браузером по умолчанию (<i>Системные настройки → Рабочий стол и Dock → Веб-браузер по умолчанию</i>), держа профиль AdsPower открытым.</span>
+          <span data-os="win" hidden><b>Перед авторизацией</b> временно поставь <b>SunBrowser</b> браузером по умолчанию (<i>Параметры → Приложения → Приложения по умолчанию</i>), держа профиль AdsPower открытым.</span>
+          Войди в Gemini, подтверди возраст и условия, затем верни свой обычный браузер.
         </li>
-        <li><b>Открой режим Antigravity и проверь Gemini 4 Neon:</b> нажми <b>Antigravity</b> вверху окна Gemini (<span data-os="mac">или <code>⇧⌘A</code></span><span data-os="win" hidden>в верхней панели</span>), сними галочку <i>Help us improve Antigravity</i> → <b>Continue</b>. Открой <code>Settings → Models</code>: должно быть написано <b>Your Plan: Google AI Pro</b>, опция <b>Enable AI Credit Overages</b> должна быть выключена, а в списке моделей доступна <b>Gemini 4 Neon</b>. Открой рабочую папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
+        <li><b>Открой Antigravity и проверь Gemini 4 Neon:</b> нажми <b>Antigravity</b> (<span data-os="mac">или <code>⇧⌘A</code></span><span data-os="win" hidden>в верхней панели</span>), сними галочку <i>Help us improve Antigravity</i> → <b>Continue</b>. В <code>Settings → Models</code> проверь <b>Your Plan: Google AI Pro</b>, выключенный <b>Enable AI Credit Overages</b> и доступную модель <b>Gemini 4 Neon</b>. Открой папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
       </ol>
       <details class="trouble">
         <summary>Если что-то пошло не так (частые проблемы)</summary>
         <ul>
           <li><b>Google внизу пишет не ту страну:</b> попроси у поддержки прокси заменить IP и проверь снова на <code>google.com</code> до регистрации.</li>
-          <li><b>В Antigravity написано «Starter Quota»:</b> проверь, что куплена именно платная подписка Pro (не пробная), подожди 10–15 минут и перезапусти приложение.</li>
-          <li><b>Ошибка 1040 в чате Gemini:</b> не приняты условия — открой <code>gemini.google.com</code> под новым аккаунтом и прими их.</li>
-          <li><b>Не проходит селфи на проверку возраста (18+):</b> повтори при хорошем свете или нажми «Что ещё можно сделать» → «Использовать удостоверение личности».</li>
-          <li><b>После оформления:</b> держи AdsPower и прокси до первого автопродления — они пригодятся, если Google запросит повторную проверку.</li>
+          <li><b>В Antigravity написано «Starter Quota»:</b> проверь, что куплена платная подписка Pro (не пробная), подожди 10–15 минут и перезапусти приложение.</li>
+          <li><b>Ошибка 1040 в чате Gemini:</b> открой <code>gemini.google.com</code> под новым аккаунтом и прими условия.</li>
+          <li><b>Не проходит селфи (18+):</b> повтори при хорошем свете или выбери подтверждение по документу.</li>
         </ul>
       </details>
     </div></div></div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s2-0"><span>Агент установлен, подписка активна, выполнен вход (в Gemini видна модель Gemini 4 Neon) и открыта папка workspace</span></label></li></ul></div></div></section>
-<section class="step" id="s3"><div class="num">3</div><div class="body"><p class="tag">Контрольный тест</p><h2>Проверь первый запуск</h2><p class="lead">Убедимся, что агент подключён к рабочей папке и готов к уроку 1.</p><p class="why">🎯 Проверяем, что агент действительно видит твою папку и умеет создавать файлы.</p><div class="prompt"><button class="copy" data-for="u0-test" type="button">Скопировать промт</button><pre id="u0-test">В моей рабочей папке создай файл «Проверка.txt» и запиши в него одну строку: «Я готов к первому уроку». Покажи, где сохранился файл.</pre></div><div class="note">После ответа агента открой <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows) на компьютере, найди файл <b>Проверка.txt</b> и убедись, что внутри есть фраза «Я готов к первому уроку».</div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s3-0"><span>Файл «Проверка.txt» появился в папке workspace с нужной фразой</span></label></li></ul></div></div></section>
+<section class="step" id="s3"><div class="num">3</div><div class="body"><p class="tag">Контрольный тест</p><h2>Проверь первый запуск</h2><p class="lead">Убедимся, что агент подключён к рабочей папке и готов к уроку 1.</p><p class="why">🎯 Проверяем, что агент действительно видит твою папку и умеет создавать файлы.</p><div class="prompt"><button class="copy" data-for="u0-test" type="button">Скопировать промт</button><pre id="u0-test">В моей рабочей папке создай файл «Проверка.txt» и запиши в него одну строку: «Я готов к первому уроку». Покажи, где сохранился файл.</pre></div><div class="note">После ответа агента открой <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows), найди файл <b>Проверка.txt</b> и убедись, что внутри есть фраза «Я готов к первому уроку».</div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s3-0"><span>Файл «Проверка.txt» появился в папке workspace с нужной фразой</span></label></li></ul></div></div></section>
   </main>
 <div class="next-bar"><p>Всё установлено и «Проверка.txt» на месте? Переходи к базе.</p><a class="btn-link" href="../urok-1/">Перейти к Уроку 1 — База →</a></div>
   <div class="rules">
@@ -350,6 +349,10 @@
     b.addEventListener("change", function () { store("v2-u0-" + b.dataset.key, b.checked ? "1" : "0"); progress(); });
   });
   progress();
+  // снять замок с уроков, которые уже открыты на этом устройстве
+  document.querySelectorAll(".nav a[data-slug]").forEach(function (a) {
+    try { if (localStorage.getItem("aiu-k-" + a.dataset.slug) || sessionStorage.getItem("aiu-k-" + a.dataset.slug)) { var s = a.querySelector(".lk"); if (s) s.remove(); } } catch (e) {}
+  });
 </script>
 </body>
 </html>
