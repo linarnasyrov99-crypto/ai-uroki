@@ -106,7 +106,7 @@
     <div class="os-bar"><span>Твой компьютер:</span><div class="tabs" role="group" aria-label="Выбор системы"><button class="tab on" data-os-btn="mac" aria-pressed="true" type="button">Mac</button><button class="tab" data-os-btn="win" aria-pressed="false" type="button">Windows</button></div></div>
     <div class="how">
       <h3>Как проходить</h3>
-      <ol><li>Выбери выше свою систему — Mac или Windows.</li><li>Создай рабочую папку workspace в Документах.</li><li>Поставь Codex или Gemini (Antigravity) и выполни контрольный тест из шага 3.</li></ol>
+      <ol><li>Выбери выше свою систему — Mac или Windows.</li><li>Создай рабочую папку workspace (~/workspace на Mac или C:\workspace на Windows).</li><li>Поставь Codex или Gemini (Antigravity) и выполни контрольный тест из шага 3.</li></ol>
     </div>
   </header>
 
@@ -118,21 +118,21 @@
       <p>Если зарубежной карты нет — её можно оформить через сервис <b>«Плати по миру»</b> (обслуживание ~4 000 ₽ в год). По ссылке-приглашению дают <b>5 $ бесплатно на карту</b>:</p>
       <p><a class="btn-link" href="https://platipomiru.com/?code=SW3E45T1" target="_blank" rel="noopener">Оформить карту «Плати по миру» (+5 $ бонус) ↗</a></p>
       <div class="note">Также понадобится рабочий <b>VPN</b> (страна не Россия) и, если сервис попросит подтвердить номер телефона, — сервис приёма SMS <a href="https://onlinesim.io/" target="_blank" rel="noopener">OnlineSIM</a>.</div>
-      <h3 style="margin-top:18px">2. Рабочая папка <code>workspace</code></h3>
+      <h3 style="margin-top:18px">2. Рабочая папка <code>workspace</code> (вне «Документов»)</h3>
       <div data-os="mac">
         <ol>
-          <li>Открой <b>Finder</b> → папку <b>Документы</b>.</li>
-          <li>Нажми <code>⇧ Shift + ⌘ Command + N</code> и назови новую папку <b>workspace</b>.</li>
+          <li>Открой <b>Finder</b> → свою домашнюю папку (<code>Переход → Личное</code> или <code>⇧⌘H</code>).</li>
+          <li>Нажми <code>⇧ Shift + ⌘ Command + N</code> и назови новую папку <b>workspace</b> (получится <code>~/workspace</code>).</li>
         </ol>
       </div>
       <div data-os="win" hidden>
         <ol>
-          <li>Открой <b>Проводник</b> → папку <b>Документы</b>.</li>
-          <li>Нажми <code>Ctrl + Shift + N</code> и назови новую папку <b>workspace</b>.</li>
+          <li>Открой <b>Проводник</b> → диск <b>C:\</b>.</li>
+          <li>Нажми <code>Ctrl + Shift + N</code> и назови новую папку <b>workspace</b> (получится <code>C:\workspace</code>).</li>
         </ol>
       </div>
-      <div class="note">Все правила, навыки и проекты курса будут жить внутри этой одной папки — ничего не потеряется.</div>
-    </div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s1-0"><span>Есть зарубежная карта и рабочий VPN</span></label></li><li><label><input type="checkbox" data-key="u0-s1-1"><span>В «Документах» создана рабочая папка workspace</span></label></li></ul></div></div></section>
+      <div class="note"><b>Почему не в «Документах»:</b> на Windows «Документы» часто синхронизируются через OneDrive, а на Mac — через iCloud, плюс в пути бывает кириллица. В корне (<code>~/workspace</code> / <code>C:\workspace</code>) ничего не конфликтует и легко переносится на сервер.</div>
+    </div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s1-0"><span>Есть зарубежная карта и рабочий VPN</span></label></li><li><label><input type="checkbox" data-key="u0-s1-1"><span>Создана рабочая папка workspace (~/workspace на Mac или C:\workspace на Windows)</span></label></li></ul></div></div></section>
 <section class="step" id="s2"><div class="num">2</div><div class="body"><p class="tag">Выбор агента</p><h2>Установи Codex или Gemini</h2><p class="lead">Codex ставится быстрее и проще; для Gemini нужен чистый браузер AdsPower и зарубежный Google-аккаунт.</p><div class="tabgroup"><div class="tabs" role="tablist"><button class="tab on" data-tab="u0-s2-codex" data-agent="codex" type="button" aria-selected="true">Codex (ChatGPT)</button><button class="tab" data-tab="u0-s2-gemini" data-agent="gemini" type="button" aria-selected="false">Gemini (Antigravity)</button></div><div class="pane on" id="u0-s2-codex"><div class="guide">
       <h3>Установка Codex (ChatGPT) — быстрее и проще</h3>
       <ol>
@@ -146,13 +146,13 @@
       <div data-os="mac">
         <ol start="5">
           <li>Открой скачанный <code>.dmg</code>, перетащи приложение в <b>Программы (Applications)</b> и запусти оттуда.</li>
-          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>Документы → workspace</code>.</li>
+          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
         </ol>
       </div>
       <div data-os="win" hidden>
         <ol start="5">
           <li>Запусти установщик из «Загрузок» и пройди установку до конца.</li>
-          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>Документы → workspace</code>.</li>
+          <li>Войди в свой аккаунт ChatGPT и открой рабочую папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
         </ol>
       </div>
     </div></div><div class="pane" id="u0-s2-gemini"><div class="guide">
@@ -245,7 +245,7 @@
           <span data-os="win" hidden>Запусти установщик из «Загрузок». <b>Перед авторизацией</b> зайди в <i>Параметры → Приложения → Приложения по умолчанию</i> и временно выбери <b>SunBrowser</b> (профиль в AdsPower держи открытым) — вход из приложения перекинет тебя в браузер, где ты уже вошёл в новый аккаунт.</span>
           Войди в Gemini, при запросе подтверди возраст (селфи или документ) и прими условия. После входа верни свой обычный браузер по умолчанию.
         </li>
-        <li><b>Открой режим Antigravity и проверь Gemini 4 Neon:</b> нажми <b>Antigravity</b> вверху окна Gemini (<span data-os="mac">или <code>⇧⌘A</code></span><span data-os="win" hidden>в верхней панели</span>), сними галочку <i>Help us improve Antigravity</i> → <b>Continue</b>. Открой <code>Settings → Models</code>: должно быть написано <b>Your Plan: Google AI Pro</b>, опция <b>Enable AI Credit Overages</b> должна быть выключена, а в списке моделей доступна <b>Gemini 4 Neon</b>. Открой рабочую папку <code>Документы → workspace</code>.</li>
+        <li><b>Открой режим Antigravity и проверь Gemini 4 Neon:</b> нажми <b>Antigravity</b> вверху окна Gemini (<span data-os="mac">или <code>⇧⌘A</code></span><span data-os="win" hidden>в верхней панели</span>), сними галочку <i>Help us improve Antigravity</i> → <b>Continue</b>. Открой <code>Settings → Models</code>: должно быть написано <b>Your Plan: Google AI Pro</b>, опция <b>Enable AI Credit Overages</b> должна быть выключена, а в списке моделей доступна <b>Gemini 4 Neon</b>. Открой рабочую папку <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows).</li>
       </ol>
       <details class="trouble">
         <summary>Если что-то пошло не так (частые проблемы)</summary>
@@ -257,8 +257,8 @@
           <li><b>После оформления:</b> держи AdsPower и прокси до первого автопродления — они пригодятся, если Google запросит повторную проверку.</li>
         </ul>
       </details>
-    </div></div></div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s2-0"><span>Агент установлен, подписка активна, выполнен вход (в Gemini видна модель Gemini 4 Neon) и открыта папка «Документы → workspace»</span></label></li></ul></div></div></section>
-<section class="step" id="s3"><div class="num">3</div><div class="body"><p class="tag">Контрольный тест</p><h2>Проверь первый запуск</h2><p class="lead">Убедимся, что агент подключён к рабочей папке и готов к уроку 1.</p><p class="why">🎯 Проверяем, что агент действительно видит твою папку и умеет создавать файлы.</p><div class="prompt"><button class="copy" data-for="u0-test" type="button">Скопировать промт</button><pre id="u0-test">В моей рабочей папке создай файл «Проверка.txt» и запиши в него одну строку: «Я готов к первому уроку». Покажи, где сохранился файл.</pre></div><div class="note">После ответа агента открой <code>Документы → workspace</code> на компьютере, найди файл <b>Проверка.txt</b> и убедись, что внутри есть фраза «Я готов к первому уроку».</div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s3-0"><span>Файл «Проверка.txt» появился в папке workspace с нужной фразой</span></label></li></ul></div></div></section>
+    </div></div></div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s2-0"><span>Агент установлен, подписка активна, выполнен вход (в Gemini видна модель Gemini 4 Neon) и открыта папка workspace</span></label></li></ul></div></div></section>
+<section class="step" id="s3"><div class="num">3</div><div class="body"><p class="tag">Контрольный тест</p><h2>Проверь первый запуск</h2><p class="lead">Убедимся, что агент подключён к рабочей папке и готов к уроку 1.</p><p class="why">🎯 Проверяем, что агент действительно видит твою папку и умеет создавать файлы.</p><div class="prompt"><button class="copy" data-for="u0-test" type="button">Скопировать промт</button><pre id="u0-test">В моей рабочей папке создай файл «Проверка.txt» и запиши в него одну строку: «Я готов к первому уроку». Покажи, где сохранился файл.</pre></div><div class="note">После ответа агента открой <code>~/workspace</code> (Mac) или <code>C:\workspace</code> (Windows) на компьютере, найди файл <b>Проверка.txt</b> и убедись, что внутри есть фраза «Я готов к первому уроку».</div><div class="done"><h4>Готово, если:</h4><ul><li><label><input type="checkbox" data-key="u0-s3-0"><span>Файл «Проверка.txt» появился в папке workspace с нужной фразой</span></label></li></ul></div></div></section>
   </main>
 <div class="next-bar"><p>Всё установлено и «Проверка.txt» на месте? Переходи к базе.</p><a class="btn-link" href="../urok-1/">Перейти к Уроку 1 — База →</a></div>
   <div class="rules">
