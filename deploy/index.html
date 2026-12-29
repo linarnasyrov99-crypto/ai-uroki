@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Как и куда выложить приложение в интернет · Деплой</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="dark">
+  <header>
+    <div class="brand"><i data-icon="globe"></i>Деплой</div>
+    <div class="glass tools">
+      <button id="sound" aria-label="Звук" aria-pressed="true" aria-keyshortcuts="M" title="Звук (M)"><i data-icon="sound"></i><span>Звук</span></button>
+      <button id="ambient" role="switch" aria-checked="false" title="Тихий фон">Фон<b></b></button>
+      <span class="divider"></span>
+      <button id="auto" aria-label="Автопоказ" aria-pressed="false" title="Автопоказ"><i data-icon="play"></i><span>Автопоказ</span><em></em></button>
+      <button id="full" aria-label="Полный экран" aria-keyshortcuts="F" title="Полный экран (F)"><i data-icon="full"></i></button>
+    </div>
+  </header>
+  <main aria-label="Презентация о деплое" aria-roledescription="Карусель">
+    <section class="dark cover">
+      <div class="page split">
+        <div class="intro">
+          <h1>Как и куда<br>выложить<br>приложение<br><span>в интернет</span></h1>
+          <p>От кода на компьютере до живого адреса в интернете</p>
+          <button id="start" aria-label="Начать презентацию">Начать<i data-icon="arrow"></i></button>
+        </div>
+        <div class="hero">
+          <svg class="orbit wires" viewBox="0 0 640 610" aria-hidden="true">
+            <path transform="rotate(-8 320 305)" d="M118 72 C-40 96 24 462 188 510 S578 562 602 402 S595 120 474 80 S210 32 118 72"/>
+            <path transform="rotate(-8 320 305)" d="M118 72 C292 56 396 232 598 194 S546 544 410 540 S28 386 118 72"/>
+          </svg>
+          <div class="browser">
+            <div class="bar"><span class="lights"></span><span class="url"><i data-icon="lock"></i>myapp.site</span><i data-icon="reload"></i></div>
+            <div class="dashboard">
+              <div class="dashhead">
+                <i class="tile blue" data-icon="browser"></i><b>Моё приложение</b><span>Онлайн</span>
+              </div>
+              <div class="stats">
+                <span>Посетители за неделю</span>
+                <div><b>1 284</b><strong>↑ 24%</strong></div>
+                <svg class="graph" viewBox="0 0 540 122" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="area" x2="0" y2="1">
+                      <stop stop-color="#358bff" stop-opacity=".65"/>
+                      <stop offset="1" stop-color="#1767ff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="stroke"><stop stop-color="#9f79ff"/><stop offset=".52" stop-color="#398dff"/><stop offset="1" stop-color="#63eeff"/></linearGradient>
+                  </defs>
+                  <path d="M7 16H533 M7 48H533 M7 80H533 M7 112H533" stroke="#c7daff26" stroke-dasharray="4 5"/>
+                  <path id="trend" d="M7 99C45 99 64 66 94 66S149 89 181 86S234 38 268 38S325 61 355 58S406 30 442 33S500 14 529 12" fill="none" stroke="url(#stroke)" stroke-width="4.5" stroke-linecap="round" pathLength="100"/>
+                  <circle cx="529" cy="12" r="11" fill="#6bfaff42"/>
+                  <circle cx="529" cy="12" r="5" fill="#a5ffff"/>
+                </svg>
+                <div class="week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+              </div>
+            </div>
+          </div>
+          <i class="tile blue code" data-icon="code"></i><i class="tile orange cloud" data-icon="cloud"></i><i class="tile green server" data-icon="server"></i>
+        </div>
+      </div>
+    </section>
+    <section class="map">
+      <div class="page center">
+        <div class="kicker">Вся карта за 10 секунд</div>
+        <h2>От клика до экрана</h2>
+        <p>Деплой — это когда ты выкладываешь приложение и его можно открыть по ссылке.</p>
+        <div class="parts">
+          <article><i class="tile blue" data-icon="code"></i><h3>Код</h3><b>GitHub</b><p>Хранит файлы сайта и историю правок.</p></article>
+          <article><i class="tile purple" data-icon="globe"></i><h3>Адрес</h3><b>Porkbun / Рег.ру</b><p>Здесь ты выбираешь и регистрируешь имя.</p></article>
+          <article><i class="tile orange" data-icon="shield"></i><h3>Щит и навигатор</h3><b>Cloudflare</b><p>Направляет запросы и фильтрует атаки.</p></article>
+          <article><i class="tile green" data-icon="server"></i><h3>Дом сайта</h3><b>GitHub Pages / VPS</b><p>Отсюда браузер получает страницу.</p></article>
+        </div>
+        <div class="strip card"><span>Клик</span><svg class="wires" viewBox="0 0 100 16"><path d="M0 8H98"/></svg><span>Cloudflare</span><svg class="wires" viewBox="0 0 100 16"><path d="M0 8H98"/></svg><span>Хостинг</span><svg class="wires" viewBox="0 0 100 16"><path d="M0 8H98"/></svg><span>Экран</span></div>
+      </div>
+    </section>
+    <section class="dark github">
+      <div class="page center">
+        <div class="kicker">Публикация кода</div><h2>Две роли GitHub</h2>
+        <div class="duo">
+          <article class="card">
+            <div class="mini"><i data-icon="code" class="tile blue"></i><svg class="wires" viewBox="0 0 100 16"><path d="M0 8H98"/></svg><i data-icon="globe" class="tile green"></i></div>
+            <h3>Опубликовать сайт</h3>
+            <p>GitHub Pages бесплатно отдаёт HTML, CSS и JS из открытого репозитория. Подходит для лендинга, визитки или курса без входа.</p>
+            <p>Включи Pages и выбери ветку с кодом. После отправки правок сайт с HTTPS может обновиться за 40 секунд. Закладывай до 10 минут.</p>
+          </article>
+          <article class="card">
+            <div class="mini"><i data-icon="branch" class="tile purple"></i><svg class="wires" viewBox="0 0 100 16"><path d="M0 8H98"/></svg><i data-icon="server" class="tile blue"></i></div>
+            <h3>Хранить версии</h3>
+            <p>Для личного кабинета нужен сервер. На GitHub ты хранишь версии кода, а на сервере запускаешь приложение и подключаешь базу данных.</p>
+            <p>GitHub Actions может собрать проект после каждой правки или выполнить задачу по расписанию.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="compare">
+      <div class="page center">
+        <div class="kicker">Выбор хостинга</div><h2>GitHub Pages или свой сервер?</h2>
+        <div class="segments" id="cases"><div></div><button aria-pressed="true">Лендинг / курс<small>Статика</small></button><button aria-pressed="false">Веб-приложение<small>Вход + API + база</small></button></div>
+        <div class="card comparison">
+          <div class="verdict"><i class="tile blue" data-icon="globe"></i><h3></h3><p></p></div>
+          <ul></ul>
+        </div>
+      </div>
+    </section>
+    <section class="dark inside">
+      <div class="page split">
+        <div><div class="kicker">Виртуальный сервер · VPS</div><h2>Что внутри <br>сервера?</h2>
+          <p>VPS — компьютер в дата-центре. Твоё приложение работает, даже когда ноутбук выключен.</p>
+          <p>Храни тяжёлые файлы в Cloudflare R2. Для быстрой загрузки подключи сеть доставки файлов (CDN).</p>
+        </div>
+        <div class="cut">
+          <div><i data-icon="globe"></i><b>Интернет</b></div>
+          <div class="card"><i class="tile green" data-icon="lock"></i><div><h3>Caddy</h3><p>Получает бесплатный сертификат Let’s Encrypt для HTTPS и передаёт запрос приложению.</p></div></div>
+          <div class="card"><i class="tile blue" data-icon="code"></i><div><h3>Твоё приложение</h3><code>server.mjs · порт 4175</code><p>Проверяет вход и выдаёт статистику через API.</p></div></div>
+          <div class="card"><i class="tile purple" data-icon="disk"></i><div><h3>База данных и файлы</h3><p>Профили и статистика лежат в базе, файлы — на диске.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="domain">
+      <div class="page center">
+        <div class="kicker">Выбор домена</div><h2>Какой адрес проще запомнить?</h2>
+        <div class="addresses"><code>myapp.203-0-113-42.sslip.io</code><i data-icon="arrow"></i><strong>myapp.site</strong></div>
+        <div class="duo">
+          <article class="card"><h3>Porkbun</h3><b>.com · .app · .ai</b><p>Удобно, если есть зарубежная карта. Цену продления видно рядом с ценой первого года.</p></article>
+          <article class="card"><h3>Рег.ру</h3><b>.ru · .site</b><p>Можно оплатить картой РФ. Например, .site по акции — от 249 ₽ за первый год. Проверь цену продления.</p></article>
+        </div>
+        <p class="warning"><i data-icon="alert"></i><span>Регистратор даёт право на имя. Если VPS уже есть, сними галочки с хостинга и лишних услуг.</span></p>
+      </div>
+    </section>
+    <section class="dark proxy">
+      <div class="page split">
+        <div><div class="kicker">Доступ с VPN и без него</div><h2>Зачем нужен <br><span>Cloudflare?</span></h2>
+          <p>Прокси Cloudflare скрывает IP сервера в DNS, фильтрует атаки и даёт бесплатный HTTPS. Стили и картинки можно кэшировать ближе к пользователям.</p>
+          <p>Допустим, с VPN не открывается твой личный кабинет. Переключи маршрут на схеме. Прокси может помочь, если сбой на прямом пути до VPS.</p>
+        </div>
+        <div class="route">
+          <div class="network">
+            <svg class="wires" viewBox="0 0 500 260" aria-hidden="true"><path class="via" d="M60 209Q97 60 250 60T440 209"/><path class="direct" d="M60 209H440"/></svg>
+            <div class="edge"><i class="tile orange" data-icon="cloud"></i>Cloudflare</div>
+            <div class="client"><i class="tile purple" data-icon="globe"></i>Вход с VPN</div>
+            <div class="host"><i class="tile blue" data-icon="server"></i>VPS в России</div>
+            <i data-icon="close" class="cross"></i>
+          </div>
+          <div class="segments" id="routes"><div></div><button aria-pressed="false">Напрямую</button><button aria-pressed="true">Через прокси</button></div>
+          <strong aria-live="polite"></strong>
+          <small>Это пример. Для смены маршрута включи прокси в DNS и проверь доступ с VPN и без него.</small>
+        </div>
+      </div>
+    </section>
+    <section class="journey">
+      <div class="page center">
+        <div class="kicker">Личный кабинет</div><h2>Путь одного клика</h2>
+        <p>Нажми на узел. Регистратор нужен один раз, чтобы настроить домен.</p>
+        <div id="nodes">
+          <button><i data-icon="browser" class="tile blue"></i>Браузер</button>
+          <button><i data-icon="globe" class="tile purple"></i>Рег.ру / Porkbun</button>
+          <button><i data-icon="cloud" class="tile orange"></i>Cloudflare</button>
+          <button><i data-icon="lock" class="tile green"></i>Caddy на VPS</button>
+          <button><i data-icon="code" class="tile blue"></i>Приложение :4175</button>
+        </div>
+        <div class="detail glass" aria-live="polite"><div><h3></h3><p></p></div><pre></pre></div>
+      </div>
+    </section>
+    <section class="dark choose">
+      <div class="page split">
+        <div><div class="kicker">Три сценария</div><h2>Куда выложить <br>твой проект?</h2>
+          <div id="scenarios">
+            <button><i data-icon="browser"></i>Лендинг, визитка или курс<i data-icon="next"></i></button>
+            <button><i data-icon="code"></i>Вход, API и база данных<i data-icon="next"></i></button>
+            <button><i data-icon="disk"></i>Много загрузок и тяжёлые файлы<i data-icon="next"></i></button>
+          </div>
+        </div>
+        <div class="card answer" aria-live="polite"><i class="tile blue" data-icon="globe"></i><h3></h3><b></b><p></p></div>
+      </div>
+    </section>
+    <section class="finish">
+      <div class="page split">
+        <div><div class="kicker">Чеклист запуска</div><h2>Запуск на VPS <br>за пять шагов</h2>
+          <p id="count" aria-live="polite">Отмечай шаги по мере готовности.</p>
+          <button id="restart"><i data-icon="reload"></i>Начать заново</button>
+        </div>
+        <div id="checklist" class="card">
+          <button><i>1</i><span><b>Сохрани код в GitHub</b><small>Проверь, что в файлах нет секретов.</small></span></button>
+          <button><i>2</i><span><b>Запусти приложение и Caddy на VPS</b><small>Проверь, что server.mjs отвечает на порту 4175.</small></span></button>
+          <button><i>3</i><span><b>Зарегистрируй домен</b><small>Выбери Рег.ру или Porkbun и проверь корзину.</small></span></button>
+          <button><i>4</i><span><b>Настрой DNS в Cloudflare</b><small>Укажи NS, добавь A-запись, проверь HTTPS и включи прокси.</small></span></button>
+          <button><i>5</i><span><b>Проверь личный кабинет</b><small>С VPN и без него войди, загрузи файл и проверь, что он сохранился.</small></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <nav class="glass" aria-label="Навигация по слайдам">
+    <button id="prev" title="Назад (←)" aria-label="Назад"><i data-icon="prev"></i></button>
+    <div id="dots"></div>
+    <span class="divider"></span>
+    <output><strong>01</strong> / 10</output>
+    <button id="next" title="Далее (→)" aria-label="Далее"><i data-icon="next"></i></button>
+  </nav>
+</body>
+</html>
