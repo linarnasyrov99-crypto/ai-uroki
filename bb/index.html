@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BB на трёх устройствах · Агенты и «Мозг»</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#F5F5F7;--card:#fff;--soft:#f5f5f7;--ink:#1d1d1f;--sub:#595960;--line:#00000014;--blue:#0071E3;--green:#34C759;--orange:#FF9500;--glass:#f5f5f7da;--accent:#0065cb;--tint:#e3efff;--amber:#fff6e5;--pill:#fff;--bar:88px}
+:root.dark{color-scheme:dark;--bg:#000;--card:#1C1C1E;--soft:#2C2C2E;--ink:#f5f5f7;--sub:#bebec6;--line:#ffffff20;--blue:#2997FF;--accent:#63b5ff;--green:#30D158;--orange:#FF9F0A;--glass:#111113cf;--tint:#102946;--amber:#2b2011;--pill:#636366}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--bg);color:var(--ink);font:100%/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif;letter-spacing:0;transition:background .2s}
+main,.top{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+.top,.row,nav,.switch,.tools,.hint{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{min-height:72px;font-size:.84rem;font-weight:600}
+.meter{font-variant-numeric:tabular-nums;width:180px}
+.track{margin-top:7px;background:var(--line);border-radius:8px;overflow:hidden}
+#fill{height:5px;width:0;background:var(--green);transition:width .25s}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:0;background:none;transition:transform .2s,background-color .2s;touch-action:manipulation}
+button:active,a:active{transform:scale(.97);transition:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav a,.switch button{border-radius:99px;display:grid;place-items:center}
+nav a{width:36px;height:36px;background:var(--line)}
+nav a[aria-current],.copy{background:var(--blue);color:white}
+.dark nav a[aria-current],.dark .copy{color:#051525}
+.switch{background:var(--line);border-radius:50px;gap:0;padding:3px;font-size:.81rem;font-weight:550;flex:none}
+.switch button{padding:7px 13px}
+.switch [aria-pressed=true]{background:var(--pill);box-shadow:0 1px 5px #0002}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;padding:64px 0 44px;gap:20px}
+.badge,.label{font-weight:620;font-size:.88rem;color:var(--accent)}
+.badge{display:inline-block;background:var(--tint);padding:6px 14px;border-radius:30px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.11;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,3.65vw,3.22rem);margin:20px 0;font-weight:720}
+h1 span{text-wrap:pretty;display:block;color:var(--blue)}
+p{color:var(--sub);margin:12px 0 0;max-width:76ch;font-size:1.08rem}
+.hero p{max-width:48ch;font-size:1.16rem}
+.art{width:100%;display:block}
+.card{background:var(--card);border-radius:22px;border:1px solid var(--line);box-shadow:0 2px 4px #00000003,0 10px 28px #00000005}
+.route{display:grid;grid-template-columns:repeat(6,1fr);padding:24px 8px;gap:0}
+.route a{display:grid;grid-template-rows:45px auto;justify-items:center;gap:10px;text-align:center;font-size:.91rem;position:relative;font-weight:600}
+.route a:not(:last-child):after{content:'';position:absolute;width:30%;top:22px;left:85%;border-top:1px solid var(--line)}
+.icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--blue)}
+.icon svg{width:26px;height:26px}
+.done .icon{background:var(--green);color:#082e16}
+.hint{justify-content:center;margin:24px auto 36px;font-size:.91rem;color:var(--sub);gap:18px}
+.hint .switch{color:var(--ink)}
+.choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+#partner{font-weight:inherit}
+#tip{max-width:52ch}
+@media(min-width:821px){.choices{flex:none}}
+@media(max-width:820px){.choices{gap:8px}.switch button{min-width:44px}}
+article,aside{padding:clamp(22px,4vw,46px);margin:0 auto 28px;max-width:980px;overflow-wrap:anywhere}
+h2{font-size:clamp(1.65rem,3vw,2.4rem);margin-top:10px}
+h3{font-size:1.25rem;margin:30px 0 12px}
+.box{margin-top:26px;background:var(--soft);border-radius:16px;padding:18px 22px 10px}
+.tools{font-size:.92rem;font-weight:600;margin-bottom:16px}
+.copy{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:30px;padding:10px 17px;min-height:44px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:.938rem/1.6 "SF Mono",ui-monospace,Menlo,Consolas,monospace}
+.box:not(.open) pre{max-height:260px;overflow:hidden;mask-image:linear-gradient(black 68%,transparent)}
+.more{display:block;margin:auto;color:var(--accent);font-weight:600;font-size:.94rem;padding:12px}
+.more:after{content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px}
+.open .more:after{transform:rotate(225deg)}
+label{display:flex;align-items:center;gap:14px;padding:13px 0;cursor:pointer}
+label+label{border-top:1px solid var(--line)}
+input{appearance:none;flex:none;width:24px;height:24px;margin:0;border:1.6px solid #929298;border-radius:50%;display:grid;place-items:center}
+input:checked{background:var(--green);border-color:transparent}
+input:checked:after{content:'';width:5px;height:10px;border:solid #073819;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+label span{display:inline;line-height:1.5;background:linear-gradient(transparent 48%,currentColor 48% 52%,transparent 52%) left top/0 1.5em repeat-y;transition:background-size .25s,color .25s}
+input:checked+span{color:var(--sub);background-size:100% 1.5em}
+aside.manual{background:var(--amber)}
+aside h2{font-size:1.65rem;margin:0 0 16px}
+aside a,.route a:hover,.more:hover{color:var(--accent);text-decoration:underline}
+footer{text-align:center;color:var(--sub);font-size:.88rem;padding:0 0 48px}
+@media(max-width:820px){
+:root{--bar:126px}.top{flex-wrap:wrap;padding:9px 0;gap:7px}.meter{width:auto;flex:1;font-size:.73rem}nav{order:3;width:100%;justify-content:center;gap:14px}.switch button{padding:7px 8px}
+.hero{grid-template-columns:1fr;padding:34px 0 18px;gap:8px}.hero p{font-size:1rem}.art{max-width:360px;margin:auto}h1{font-size:clamp(1.86rem,7.9vw,2.8rem);margin:14px 0}
+.route{grid-template-columns:repeat(3,1fr);row-gap:20px;padding:18px 4px}.route a{font-size:.79rem;gap:6px}.route a:nth-child(3):after{display:none}.hint{flex-direction:column;text-align:center;gap:8px;margin:20px auto}
+.box{margin:20px -10px 0;padding:12px}.tools{font-size:.8rem;flex-wrap:wrap}.copy{padding:10px 12px}pre{font-size:.86rem}p{font-size:1rem}article,aside{margin-bottom:18px}}
+@media(max-width:820px),(pointer:coarse){nav a{width:44px;height:44px}.switch button{min-height:44px}.more{min-height:44px}}
+@media(max-width:820px){:root{--bar:138px}nav{gap:8px}}
+@media(max-width:370px){.switch button{padding:7px 5px}.meter{width:auto;font-size:.67rem}nav{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}button:active,a:active{transform:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.card{border-color:var(--sub)}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="meter"><div id="count" aria-live="polite"></div><div class="track"><div id="fill"></div></div></div>
+<nav aria-label="Шаги урока"></nav>
+<div class="switch" id="theme" role="group" aria-label="Тема"><button>Авто</button><button>Светлая</button><button>Тёмная</button></div>
+</div></header>
+<main>
+<div class="hero">
+<div><div class="badge">Практический урок · BB + агенты</div>
+<h1>BB на сервере, компьютере и телефоне <span>с <strong id="partner">Claude</strong>, Codex и&nbsp;«Мозгом»</span></h1>
+<p>Запусти задачу на сервере, закрой ноутбук и проверь результат с телефона. «Мозг» покажет, где нужен твой ответ.</p></div>
+<svg class="art" viewBox="0 0 520 350" aria-hidden="true">
+<defs>
+<linearGradient id="metal"><stop stop-color="#87898e"/><stop offset=".04" stop-color="#eceef2"/><stop offset=".5" stop-color="#a8acb4"/><stop offset=".95" stop-color="#e6e9ec"/><stop offset="1" stop-color="#787a83"/></linearGradient>
+<radialGradient id="wall" cx=".2" cy="1" r="1.1"><stop stop-color="#73deff"/><stop offset=".48" stop-color="#126ff3"/><stop offset="1" stop-color="#061636"/></radialGradient>
+<filter id="shadow" x="-35%" y="-50%" width="170%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="255" cy="308" rx="228" ry="9" filter="url(#shadow)" fill-opacity=".26"/>
+<rect x="50" y="46" width="404" height="248" rx="16" stroke="url(#metal)" stroke-width="3" fill="#121216"/>
+<rect x="59" y="55" width="386" height="228" rx="8" fill="url(#wall)"/>
+<path d="M59 266Q228 260 290 160T445 87V283H59" fill="#438bff"/>
+<path d="M59 283Q245 279 330 173T445 150V283" fill="#1544b2"/>
+<path d="M216 53h72v7q0 6-6 6h-60q-6 0-6-6" fill="#121216"/>
+<rect x="91" y="84" width="320" height="173" rx="10" fill="#fff"/>
+<path d="M101 84H186V257H101Q91 257 91 247V94Q91 84 101 84" fill="#eaf0fa"/>
+<circle cx="105" cy="97" r="3" fill="#ff6058"/><circle cx="115" cy="97" r="3" fill="#ffbc30"/><circle cx="125" cy="97" r="3" fill="#2ac840"/>
+<rect x="99" y="146" width="79" height="22" rx="6" fill="#cfe2ff"/>
+<g font-size="11" fill="#18243b" font-weight="600">
+<text x="107" y="132" font-size="16">BB</text><text x="108" y="161" fill="#0065cb">Мозг</text><text x="108" y="188">Сервер</text><text x="108" y="213" font-size="10">Компьютер</text>
+<text x="203" y="116" font-size="17">В работе</text>
+<text id="artAgent" x="218" y="147">Claude Code</text><text x="218" y="174">Codex</text>
+</g>
+<g fill="#34c759"><circle cx="207" cy="143" r="3.5"/><circle cx="207" cy="170" r="3.5"/></g>
+<path d="M204 224l16-9 10 5 12-17 13 10 8-4 12 6 13-27 12 22 17-6 13 4 22-18 17 10" fill="none" stroke="#0071e3" stroke-width="3" stroke-linejoin="round"/>
+<path d="M12 291H492Q492 306 465 306H39Q12 306 12 291" fill="url(#metal)"/><path d="M204 291h96q0 6-9 6h-78q-9 0-9-6" fill="#87898e"/>
+<rect x="366" y="109" width="103" height="210" rx="20" filter="url(#shadow)" opacity=".3"/>
+<rect x="375" y="105" width="105" height="215" rx="22" fill="#090a0d" stroke="url(#metal)" stroke-width="3"/>
+<rect x="380" y="110" width="95" height="205" rx="18" fill="url(#wall)"/>
+<rect x="411" y="114" width="33" height="9" rx="5"/>
+<text x="427" y="164" text-anchor="middle" fill="white" font-size="28" font-weight="600">9:41</text>
+<rect x="385" y="185" width="85" height="39" rx="9" fill="#f3f7ff"/>
+<circle cx="396" cy="197" r="4" fill="#34c759"/>
+<g font-size="9" fill="#141421"><text x="405" y="200" font-weight="700">BB</text><text x="392" y="215">Отчёт готов</text></g>
+<rect x="411" y="308" width="33" height="2" rx="1" fill="white"/>
+</svg>
+</div>
+<div class="route card"></div>
+<div class="hint"><div class="choices"><div class="switch" id="os" role="group" aria-label="ОС компьютера"><button>Mac</button><button>Windows</button></div>
+<div class="switch" id="agent" role="group" aria-label="Второй агент в паре с Codex"><button>Claude</button><button>Gemini</button></div>
+</div><span id="tip"></span></div>
+<aside class="card" id="prep"></aside>
+<div id="steps"></div>
+<footer>Отметки сохраняются в этом браузере на этом устройстве.</footer>
+</main>
+<script>
+function lessonsFor(gemini){
+ const agent=gemini?'Gemini':'Claude'
+ const account=gemini?'нового зарубежного аккаунта Google для Gemini / Antigravity':'нового аккаунта Claude'
+ const app=gemini?'Gemini через Antigravity CLI':'Claude Code'
+ const cli=gemini?'agy':'claude'
+ const provider=gemini?'acp-antigravity':'claude-code'
+ const install=gemini
+  ? 'Установи официальный Antigravity CLI (agy). Скачай скрипт Google с https://antigravity.google/cli/install.sh во временный файл, проверь источник и содержимое, затем запусти проверенный файл через bash без sudo. Проверь agy --version и agy login --help. Дополнительный пакет @google/gemini-cli ставь только по моей просьбе. Он не заменяет agy.'
+  : 'Проверь официальный пакет @anthropic-ai/claude-code. Если Claude Code отсутствует, установи его через npm install -g @anthropic-ai/claude-code без sudo. Проверь claude --version и claude auth login --help.'
+ const login=gemini
+  ? 'Gemini — agy login --no-browser. Ссылку открою в SunBrowser под новым аккаунтом Google с Google AI Pro. Полученный код введу в SSH-терминале.'
+  : 'Claude — claude auth login --claudeai. Если в справке нет этого флага, используй claude auth login и вход по подписке Claude. Ссылку открою в SunBrowser под аккаунтом Claude Pro или Max, код введу в SSH-терминале.'
+ return [
+['Браузер','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+'Установка AdsPower + SunBrowser',
+`Создай отдельный профиль SunBrowser для ${account}. Так рабочие вкладки и cookies останутся отдельно от личных.`,
+'Codex на компьютере',
+`Подготовь на моём компьютере профиль SunBrowser в AdsPower Global для ${account}. Профиль подходит для Claude или Gemini. Я выбираю ${agent}. Сам определи ОС (Mac или Windows), архитектуру и версию. Проверь, что уже установлено. Личные профили не меняй.
+
+1. Открой официальный сайт https://www.adspower.com, сверь издателя и подпись установщика для моей ОС. Скачай и установи приложение со встроенным SunBrowser. Если ядро загружается отдельно, используй встроенный менеджер. Не отключай защиту ОС.
+2. Помоги создать новый пустой профиль SunBrowser без импорта cookies и расширений. Подскажи, где в интерфейсе ввести параметры моего зарубежного прокси. Я введу их сам. Не проси и не сохраняй пароли, ключи или коды. Не покупай прокси и не регистрируй аккаунт за меня.
+3. Проверь соединение и запусти профиль. С моего согласия проверь в нём внешний IP, WebRTC и часовой пояс. Сравни адрес с выходом прокси, проверь, раскрывает ли WebRTC реальный публичный IP и совпадает ли часовой пояс с регионом подключения. Полные адреса в отчёт не включай. Если доступ к интерфейсу ограничен, дай мне одну проверку за раз и дождись результата.
+4. Закрой и снова открой профиль. При утечке или ограничении сервиса остановись до регистрации. Не обходи ограничения доступа.
+
+ИТОГ
+Назови ОС, версии AdsPower и SunBrowser, имя профиля. Отдельно укажи результаты перезапуска, IP, WebRTC и часового пояса. Для каждой проверки напиши «прошла», «ошибка» или «не проверено» и что делать дальше.`,
+[`AdsPower Global установлен, профиль SunBrowser для ${agent} открывается повторно`,'Внешний IP совпадает с выходом прокси, WebRTC не раскрывает мой публичный IP','Часовой пояс соответствует региону подключения']],
+['Два агента','M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M6 9l3 3-3 3m6 0h5',
+`${app} и Codex CLI на сервере`,
+`${app} и Codex смогут работать на сервере круглосуточно. Проверь вход и получи пробный ответ от каждого агента.`,
+'Codex на компьютере',
+`Настрой на моём сервере Codex CLI и ${app}. Вторым агентом можно выбрать Claude или Gemini. Мой выбор — ${agent}. Если попрошу установить обоих, повтори установку, вход и проверку для второго по его официальной инструкции. Определи ОС компьютера и сервера, архитектуру, пользователя и текущие установки. Ничего не переустанавливай без необходимости.
+
+1. Проверь доступ по SSH. Если его нет, спроси адрес, имя пользователя, порт и путь к локальному ключу или имя подключения в SSH-конфиге. Ключ подключаю я через SSH-агент. Не проси содержимое ключа, пароль или токен, ничего секретного не пиши в чат, файлы и историю команд. При первом подключении помоги сверить отпечаток хоста.
+2. На сервере проверь Node.js и npm. Для BB на следующем шаге нужен Node.js 22.19 или новее в ветке 22, либо 24, либо 26. При необходимости установи актуальный LTS из официального источника для моего пользователя, сохрани совместимость работающих проектов. Проверь PATH в новой SSH-сессии.
+3. Проверь пакет @openai/codex. Если Codex отсутствует, выполни npm install -g @openai/codex без sudo. Проверь codex --version. ${install} Рабочие установки сохрани. Если способ устарел, предложи официальный вариант. Убедись, что в новой SSH-сессии доступны ${cli} и codex.
+4. Авторизация под моим серверным пользователем. Дай мне по одной команде, я выполню их сам в своём терминале после входа по SSH.
+   ${login}
+   Codex — codex login --device-auth. Ссылку открою в обычном браузере и введу код устройства. Если ChatGPT откажет, подскажи, где в настройках безопасности разрешить вход по коду устройства.
+   Затем проверь ${gemini?'agy login --status (код выхода 0 означает успешный вход)':'claude auth status'} и codex login status. Секреты и личные данные из вывода не показывай.
+5. Найди остальные CLI и доступные модели, включая OpenCode. Проверь версию, авторизацию и список моделей штатными командами. Различай установленные и реально доступные.
+6. В пустой временной папке сервера через каждый авторизованный CLI выполни короткий запрос «Ответь только ОК, не запускай инструменты». Для ${agent} используй ${cli} -p, для Codex вне Git-репозитория — codex exec --skip-git-repo-check, флаги сверь с --help. Не запускай тесты с отдельной оплатой без моего согласия.
+
+ИТОГ
+Покажи имя хоста, версию Node.js и по строке на каждый CLI — версия, модель, вход, фактический ответ либо причина пропуска. Укажи, что осталось сделать мне.`,
+[`В новой SSH-сессии доступны Node.js LTS, ${cli} и codex`,`${agent} и Codex ответили на тестовый запрос с сервера`,'Есть список остальных CLI, моделей и результатов проверки']],
+['Три устройства','M15 16H3V5h16v3M1 19h12M16 10h6v11h-6zM18.5 18.5h1',
+'BB на сервере, компьютере и телефоне',
+'Сервер хранит все диалоги и доступен круглосуточно. Для каждого треда ты выберешь, где он работает, на сервере или на компьютере. Компьютер выполняет задачи, пока включён и не спит.',
+'Codex на компьютере',
+`Собери один BB с двумя машинами, сервером и моим компьютером. Определи ОС обоих. Используй проверенное SSH-подключение. Сначала прочитай README и docs/multiple-devices.md в https://github.com/get-bb/bb, команды сверяй с bb --help и bb guide machines. Существующие настройки не сбрасывай.
+
+1. Сервер. BB ставится из npm-пакета bb-app. Пакет с именем bb — чужая библиотека, его не ставь. Проверь Git и Node.js (22.19 или новее в ветке 22, либо 24, либо 26). Установи конкретную версию bb-app и настрой автозапуск через systemd под рабочим пользователем. Если npm версии 12 или новее, разреши установочные скрипты better-sqlite3, node-pty и @parcel/watcher, как написано в README. Оставь адрес 127.0.0.1, порт в интернет не открывай. Для команды bb в терминале используй npx --package bb-app bb settings cli-command install. Проверь, что служба работает после выхода из SSH и находит ${cli} и codex в своём PATH.
+2. Удалённый доступ. Запусти на сервере bb account login и дай мне ссылку с кодом. Я сам подтвержу вход на getbb.app и выберу имя адреса. Проверь bb connect status и назови мой личный адрес *.getbb.app.
+3. Компьютер. Второй полный BB не ставь, нужна только привязка к серверу. Я открою личный адрес, затем Settings → Machines → Add a machine. Подскажи, что выбрать для моей ОС. Выданную команду я сам выполню в терминале компьютера, в чат её не вставляю. На Windows до этого проверь Node.js 22.19+ и Git for Windows и предупреди, что поддержка Windows пока в альфа-версии. В bb machine list обе машины должны быть connected, у сервера роль server.
+4. Рабочая папка. Найди мою папку с AGENTS.md и INDEX.md на компьютере и на сервере. Если на сервере её нет, предложи один способ синхронизации без паролей и ключей и дождись моего «да». Затем создай проект через bb project create --name workspace --root <путь на сервере> --machine <сервер> и добавь папку компьютера через bb project source add <ID проекта> --path <путь> --machine <компьютер>. Если проект уже есть, используй его.
+5. Модели. На каждой машине выполни bb provider list --machine <машина> и bb provider models <ID провайдера> --machine <машина>. Подключи codex и ${provider} (${agent}), проверь их модели и остальные доступные CLI из предыдущего шага. ${gemini?"Для Antigravity проверь agy acp --help и регистрацию провайдера через BB. ":""} Недостающие ищи через bb acp --help. На компьютере я вхожу в аккаунты отдельно, серверные токены не копируй.
+6. Телефон. Проведи меня по шагам для iPhone или Android. Открыть личный адрес, войти, добавить BB на экран «Домой», запустить с иконки, включить уведомления. Если захочу отдельное приложение, покажи Settings → Mobile. Отправь тест через bb push-notifications send --title "Проверка BB" и дождись, пока я увижу его на телефоне. Уведомление придёт на все подключённые устройства с включёнными уведомлениями.
+7. Проверка. Создай два треда в проекте workspace через bb thread spawn, один с --machine сервера, второй с --machine компьютера. В каждом попроси вывести имя машины, текущую папку и первую строку INDEX.md. Я открою оба с телефона, закрою ноутбук и напишу в серверный тред.
+
+ИТОГ
+Покажи состояние службы, роли и связь машин, пути рабочей папки, модели на каждой машине, результаты двух тредов и проверки телефона. Если что-то не подтверждено, укажи следующий шаг.`,
+[`Служба BB включена, обе машины на связи. В BB вижу модели ${agent} и Codex`,'Серверный и локальный треды показали разные имена машин и мою рабочую папку','Открыл BB с экрана «Домой» и получил уведомление','Серверный тред отвечает при закрытом ноутбуке']],
+['Настройка BB','M3 6h4m4 0h10M3 12h11m4 0h3M3 18h6m4 0h8M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M13 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+'BB как у Линара',
+'Настроишь русский интерфейс, диктовку и интерактивные панели. Добавишь универсальные навыки для кода, дизайна и текстов.',
+'новый тред BB на сервере',
+`Настрой мой BB для работы с компьютера и телефона. Определи ОС и версию BB. Сначала проверь bb plugin list, bb skill list, bb provider list и bb provider models по машинам. Сохрани рабочие настройки. Не переноси чужие личные данные, бизнес-процессы и настройки аккаунтов.
+
+1. Для каждого плагина проверь источник, лицензию, код, разрешения, зависимости, установочные скрипты и совместимость. Пропусти подозрительные, объясни риск. До установки составь общий список с навыками из пункта 2 и дождись моего согласия. Команда для обычного репозитория — bb plugin install <ссылка>. Если плагинов в репозитории несколько, добавь параметр, указанный в списке. Не подключай платные сервисы без согласия.
+
+Русский интерфейс
+https://github.com/ruteza-com/bb-plugin-ruteza-russian.git — ruteza-russian
+
+Интерактивные панели
+https://github.com/ComicBit/bb-plugin-genui.git — genui
+
+Итоги тредов и диктовка
+https://github.com/merllinsbeard/bb-recap.git — bb-recap
+https://github.com/merllinsbeard/bb-plugin-dictation.git — dictation
+
+Копирование, изображения, навигация и работа с телефона
+https://github.com/bisovka-labs/bb-plugins.git — copy-code, copy-file, copy-image, image-zoom, sidebar-button, sidebar-swipe, tap-to-dictate
+   Ставь по одному с параметром --plugin <имя>
+https://github.com/gpambrozio/bb-plugins.git — phone-rail
+   Параметр --plugin phone-rail
+https://github.com/rebryk/bb-plugins.git — bookmarks, resource-monitor
+   Ставь по одному с параметром --subdirectory <имя>
+https://github.com/steveafrost/bb-plugin-table-expand.git — table-expand
+
+2. Универсальные скиллы. Скачай во временную папку один архив с 208 навыками, включая poteto-mode, setup-pstack, bb-dispatch и service-rebuild.
+https://linarnasyrov99-crypto.github.io/ai-uroki/ilgiz-bb/bb-skills-pack.zip
+Ожидаемый SHA-256 — f926a749897d824d9427be951df87c02966a3540f8cd626cf6bddfd847da486a
+Если файл недоступен или сумма отличается, останови установку навыков и сообщи мне. Не подбирай замену по названию.
+
+До распаковки проверь целостность ZIP, список путей и объём после распаковки. Отклони абсолютные пути, выход за пределы папки, ссылки, дубли, исполняемые бинарники и неожиданные установщики. Распакуй в отдельную пустую временную папку. Прочитай README.md, сверь список с папками skills/ и файлами SKILL.md. Проверь личные данные, секреты, лицензии и исходники скриптов. Ничего из архива не запускай, зависимости не устанавливай. При подозрительных находках остановись и объясни риск.
+
+Через bb status, bb guide skills и bb skill list определи пользовательский каталог BB на сервере (<dataDir>/skills) и уже доступные навыки. Для отдельного агента уточни поддержку ~/.agents/skills. Выбери один каталог, проверь совпадения по имени и пути. Вместе с плагинами из пункта 1 покажи список «добавить / уже есть / пропустить» и путь установки. Дождись одного «да». Скопируй из skills/ только согласованные новые папки, без вложенного skills/skills. Не заменяй и не объединяй существующие папки, даже если версия отличается.
+
+3. Роли моделей. Прочитай мой AGENTS.md и по реальным идентификаторам из bb provider models предложи распределение. Старшая модель ${gemini?'Gemini / Antigravity':'Claude'} планирует, ставит задачи и проверяет результат. Codex пишет код и запускает тесты. Роли для pstack настрой по его скиллу setup-pstack. Покажи точный текст правок, дождись моего «да», внеси их и перечитай файлы.
+4. Сверь bb plugin list с перечнем выше. У каждого ожидается running (работает). Проверь bb skill list и доступность навыков в новом треде. Выведи через genui тестовую карточку с кнопкой и счётчиком, проверь изменение по нажатию. Помоги проверить русское меню, итог треда и диктовку с телефона. До включения диктовки объясни, куда отправляется звук.
+
+ИТОГ
+Перечисли установленные и пропущенные компоненты, фактические статусы, модели по ролям и результаты тестов. Для каждой ошибки дай следующий шаг.`,
+['Интерфейс на русском, плагины работают, список навыков сверил','Кнопка в карточке genui меняет счётчик','Проверил диктовку с телефона и итог треда',`В AGENTS.md и pstack роли совпадают. ${agent} планирует и проверяет, Codex пишет код и запускает тесты`]],
+['«Мозг»','M12 5C11 1 5 2 6 7 1 7 1 14 4 15 2 20 9 24 12 19 15 24 22 20 20 15 23 14 23 7 18 7 19 2 13 1 12 5V19M6 7q3 0 3 3m9-3q-3 0-3 3M4 15q3-2 5 1m11-1q-3-2-5 1',
+'Аудит системы и твой «Мозг»',
+'Соберёшь в боковой панели BB всё, за чем сейчас следишь вручную. Сразу увидишь, какой бот остановился, где зависла задача и кому нужен твой ответ.',
+'новый тред BB на сервере',
+`Сначала разберись, как устроена моя работа. Затем собери под неё локальный плагин «Мозг» (bb-plugin-brain) для левой панели BB. Определи ОС, версию BB и корни рабочих папок. Если часть проектов на компьютере, используй подключённую машину с моим разрешением.
+
+Часть 1. Аудит
+Работай только на чтение. Начни с INDEX.md и AGENTS.md. Пройди по проектам, скриптам и ботам. Пропускай секреты, .env, пароли, ключи, содержимое переписок и чужие личные данные. На сервере проверь системные и пользовательские службы и таймеры systemd, cron, состояние ботов, время последних запусков и обезличенные ошибки. Измерь CPU, RAM, свободное место на диске и аптайм. Ничего не перезапускай.
+
+Сделай карту по процессам. Для каждого укажи назначение, источник данных, расписание, последний подтверждённый результат и одно из состояний — работает, сломано, устарело, требует контроля, нет данных. Отличай наличие расписания от успешного запуска. Если данных нет, объясни, как проверить. Покажи, что вынесешь на экран.
+
+Часть 2. Плагин «Мозг»
+Прочитай bb guide plugins, bb plugin new --help и встроенный скилл bb-plugin-authoring. В свободном каталоге выполни bb plugin new brain и перейди в bb-plugin-brain. Если он существует, покажи план изменений и дождись согласия. Через SDK добавь в левый сайдбар BB пункт «Мозг». На одном адаптивном экране собери пять элементов.
+
+1. «Ждёт тебя» — вопросы, ошибки, непрочитанные треды и упавшие фоновые задачи. Убери дубли и покажи причину.
+2. «В работе сейчас» — активные треды, машина и переход в один клик.
+3. «Фоновые задачи и агенты» — найденные cron, systemd и боты. Покажи статус, последний запуск и краткую ошибку.
+4. «Сервисы и здоровье сервера» — CPU, RAM, диск, аптайм, состояние служб и время обновления.
+5. «Починить через агента» — по нажатию покажи обезличенный контекст проблемы. После подтверждения создай один тред BB на нужной машине с задачей провести диагностику. Дай ссылку на тред. Сам ремонт — только с моего согласия.
+
+Используй живые данные, штатные API и минимальные права. На сервере разреши только конкретные операции чтения, не принимай произвольные команды из интерфейса. Не отправляй в браузер сырые логи. Для недоступных источников покажи «нет данных». Предусмотри обновление, пустой список и ошибку связи.
+
+Проверь зависимости и скрипты, затем выполни npm install && bb plugin build и bb plugin install . внутри каталога плагина. Проверь bb plugin list, появление «Мозга» слева, открытие с телефона, переход в тред и обновление показаний. Сравни диск и одну службу с прямой проверкой сервера. Протестируй кнопку на безопасном примере с моего согласия, не ломай рабочие службы.
+
+ИТОГ
+Покажи карту, путь к коду, результат сборки и установки, сравнение двух показаний, работающие разделы и ограничения. Отдельно укажи, что требует моего решения.`,
+['Получил карту процессов с причинами сбоев и пробелами в данных','Открыл «Мозг» слева и с телефона, вижу задачи и активные треды','Диск и состояние службы совпадают с проверкой на сервере','Из карточки проблемы открыл тред с контекстом для диагностики']],
+['Домашнее задание','M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9M12 7v5l4 2',
+'Анализ бизнес-процессов и затрат времени',
+'Посчитаешь, куда уходят часы за месяц, и выберешь первые 3–5 процессов для ускорения с ИИ. Открой корень своей рабочей папки и выбери самую сильную доступную модель.',
+'новая сессия в корне рабочей папки',
+"Сначала посмотри, что из этого у меня уже есть. Определи мою ОС и работай в корне workspace (~/workspace на Mac или C:\\workspace на Windows). Используй то, что работает. Перед заменой покажи изменения и дождись моего «да».\n\nТы мой бизнес-аналитик и помощник по аудиту процессов. Говори на «ты», простым человеческим языком, без сложных терминов.\n\nМоя задача — собрать общую картину моих бизнес-процессов и посчитать, сколько времени расходуется на каждый процесс. Сначала сам изучи всё, что уже есть в моей рабочей папке, а потом шаг за шагом дособери недостающие детали и запиши всё в единый файл «Бизнес-процессы.md» в корне рабочей папки.\n\nГлавное правило диалога:\n- Веди меня строго шаг за шагом. Задавай ровно ОДИН короткий вопрос в одном сообщении, после чего останавливайся и жди мой ответ.\n- Весь план и список вопросов заранее не показывай — держи структуру у себя в голове, а мне пиши только текущий этап (например: «Этап 1 из 4»).\n- Не задавай с нуля вопросы о том, что уже есть в файлах, но обязательно сверяй актуальность: информация в AGENTS.md, oboMNE.md и старых заметках могла устареть. Всегда давай возможность поправить, убрать лишнее или добавить новое.\n- Если я отвечаю примерно («ну долго», «по-разному»), задай один короткий уточняющий вопрос, чтобы получить число в минутах или часах. Если я пишу «не знаю» или «пропустить» — поставь «нет данных», исключи пропуск из суммы и переходи к следующему вопросу.\n- Не пиши длинных лекций и оценок — фиксируй факты моими словами.\n\nПорядок работы (иди по этапам, не перескакивай):\n\nЭтап 1. Самостоятельная разведка, сверка актуальности и досбор общей картины\n1. До первого вопроса сам просмотри мою рабочую папку: файлы AGENTS.md, oboMNE.md / «Обо мне.md», INDEX.md, описания проектов, заметки, таблицы, скиллы. Пропускай секреты и чужие личные данные.\n2. В первом сообщении коротко (3–6 строк) покажи, что ты уже нашёл о моём бизнесе, роли, команде и процессах, и задай первый вопрос: «Что из этого ещё актуально, что уже устарело и что стоит добавить из нового, чего пока нет в файлах?» (Если папка пустая — скажи об этом в одной строке и сразу спроси, чем занимается бизнес и на чём зарабатывает.)\n3. После моего ответа задавай по одному вопросу за раз только про то, чего всё ещё не хватает для общей картины:\n   - Чем занимается бизнес и на чём зарабатывает;\n   - Какая в нём моя роль и кто есть в команде / среди подрядчиков;\n   - Какие основные направления работы есть в бизнесе (опирайся на сферу из моих файлов и ответов: например, привлечение клиентов, продажи, закупки или производство, отчётность, контроль команды).\n   Если пункт уже подтверждён — не трать на него отдельный вопрос.\n\nЭтап 2. Карта процессов\nНа основе изученных файлов и моих ответов предложи короткий список регулярных процессов (5–10 штук), которые стоит разобрать. Отметь, какие из них уже частично описаны в файлах. Спроси одним вопросом, что добавить, убрать или переименовать. Переходи к этапу 3 только после моего подтверждения списка.\n\nЭтап 3. Разбор каждого процесса по очереди\nРазбирай строго по одному процессу за раз. Если по процессу уже есть данные в моих файлах — кратко покажи их, спроси, что изменилось или нужно добавить, и дособери пробелы. Для каждого процесса иди по одному вопросу за сообщение:\n1. Шаги и инструменты: с чего процесс начинается, какие основные шаги, в каких программах/таблицах/чатах идёт работа и что является готовым результатом?\n2. Кто делает и сколько времени уходит: как часто процесс повторяется (в день, неделю или месяц) и сколько минут или часов занимает один раз? (Если участвую и я, и команда — раздели время.)\n3. Узкое место: что в этом процессе больше всего тормозит, мешает работе или делается руками по шаблону?\n\nНапример, подготовка и разбор отчёта 5 раз в неделю по 24 минуты занимает 2 часа в неделю и примерно 8,7 часа в месяц при пересчёте через 52/12. Не дублируй время общих шагов. Отделяй оценку от факта.\nПосле ответов по процессу покажи мини-сводку на 3–4 строки (суть, кто делает, расчёт часов в неделю и в месяц) и спроси: «Верно? Идём к следующему процессу?»\nВ конце этапа уточни одним вопросом: «Есть ли ещё мелкая ежедневная рутина, которую мы не учли (переписки, согласования, отчёты, контроль)?»\n\nЭтап 4. Сборка единого файла «Бизнес-процессы.md»\nКогда все процессы разобраны, объедини всё (и данные из существующих файлов, и собранное в интервью) и сам сохрани в файл «Бизнес-процессы.md» в корне рабочей папки. Если такой файл уже существует — сначала покажи изменения и обнови его только после моего «да».\n\nСтруктура файла «Бизнес-процессы.md»:\n1. Общая картина бизнеса, моя роль и команда (с опорой на файлы и интервью).\n2. Сводная таблица всех процессов: Процесс | Кто делает | Частота | Время за раз | Часов в неделю | Часов в месяц | Инструменты | Главная боль.\n3. Итоги по времени: сколько всего часов в неделю и в месяц уходит на описанные процессы, и отдельно — сколько из этого моего личного времени.\n4. Топ-5 процессов по затратам времени (от большего к меньшему).\n5. Подробное описание каждого процесса: вход → шаги → результат → инструменты → время → узкое место.\n6. Первые 3–5 кандидатов на ускорение или автоматизацию с ИИ (с примерной экономией часов в месяц).\n\nПосле сохранения прочитай файл с диска, сверь цифры с моими ответами и покажи путь к файлу. Если в рабочей папке есть AGENTS.md (или oboMNE.md) и там нашлась устаревшая информация или ещё нет ссылки на «Бизнес-процессы.md» — кратко перечисли, что стоит обновить, и сделай это только после моего «да».\n\nКак отчитаться (это обязательно):\nПиши по-русски, на «ты». Перед итогом покажи доказательство по каждому пункту. Выбери одну отметку в каждой строке и один статус. Если остановился, укажи, с чего продолжить.\n\nИТОГ ДЗ\n1. Карта процессов согласована по основным направлениям работы — ✅ / ❌ (почему)\n2. Мои часы и время команды посчитаны раздельно за неделю и месяц — ✅ / ❌ (почему)\n3. В Бизнес-процессы.md проверены суммы и список кандидатов на автоматизацию — ✅ / ❌ (почему)\nСтатус: ✅ ДЗ выполнено / ⏸ жду от тебя <одно действие или условие для продолжения>" , ["Карта процессов согласована по основным направлениям работы", "Мои часы и время команды посчитаны раздельно за неделю и месяц", "В Бизнес-процессы.md проверены суммы и список кандидатов на автоматизацию"] ]]
+}
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+const storageKey='bb-universal-lesson-v1'
+let state={}
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey))
+ if(saved&&typeof saved==='object'&&!Array.isArray(saved))state=saved
+}catch{}
+function save(k,v){
+ state[k]=v
+ try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}
+}
+function read(k,d){return state[k]??d}
+const scheme=matchMedia('(prefers-color-scheme:dark)')
+function select(group,index,apply){
+ const buttons=all('#'+group+' button')
+ function change(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ apply(i)
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{save(group,i);change(i)})
+ const selected=Number(read(group,index))
+ change(buttons[selected]?selected:index)
+}
+function theme(i){document.documentElement.classList.toggle('dark',i===2||(!i&&scheme.matches))}
+select('theme',0,theme)
+scheme.onchange=()=>theme(all('#theme button').findIndex(b=>b.ariaPressed==='true'))
+select('os',Number(/Win/.test(navigator.platform)),i=>$('#tip').textContent=i?'Вставляй промты через Ctrl + V. Для SSH открой PowerShell. До шага 3 поставь Git for Windows.':'Вставляй промты через ⌘ V. Для SSH открой «Терминал».')
+const checks=items=>items.map(t=>`<label><input type="checkbox"><span>${t}</span></label>`).join('')
+const choices=[
+ {name:'Claude',art:'Claude Code',prep:'Аккаунт Claude и карта для подписки Pro или Max. Если аккаунта нет, создай его после шага 1.',
+  heading:'Создай аккаунт Claude вручную',
+  tasks:['Открой проверенный профиль в SunBrowser','Перейди на claude.ai и проверь доступность сервиса в своём регионе','Зарегистрируй новый аккаунт Claude и самостоятельно оплати Pro или Max','Отправь короткий вопрос на claude.ai и убедись, что Claude отвечает']},
+ {name:'Gemini',art:'Gemini (Antigravity)',prep:'Зарубежный аккаунт Google и карта для подписки Google AI Pro. Новый аккаунт создай после шага 1.',
+  heading:'Создай аккаунт Google для Gemini вручную',
+  tasks:['Открой проверенный профиль в SunBrowser','Зарегистрируй новый зарубежный аккаунт Google на accounts.google.com. Войди и проверь страну на policies.google.com/terms. Если указана Россия или сервис недоступен в твоём регионе, остановись.','Проверь доступность подписки в своей стране и самостоятельно оформи Google AI Pro','Открой gemini.google.com под этим аккаунтом и проверь, что Gemini отвечает на вопрос']}
+]
+const lessons=lessonsFor(false)
+const resetCopies=[]
+lessons.forEach(([title,path,name,why,where,prompt,items],i)=>{
+ const n=i+1
+ $('nav').insertAdjacentHTML('beforeend',`<a href="#step${n}" aria-label="Шаг ${n}. ${title}">${n}</a>`)
+ $('.route').insertAdjacentHTML('beforeend',`<a href="#step${n}"><span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></span>${n}. ${title}</a>`)
+ $('#steps').insertAdjacentHTML('beforeend',`<article id="step${n}" class="card"><div class="label">Шаг ${n} · ${n===6?'Домашнее задание · ':''}Промт ${n}</div>
+ <h2>${name}</h2><p>${why}</p>
+ <div class="box"><div class="tools"><span>Куда: ${where}</span><button type="button" class="copy" aria-live="polite"><svg width="17" height="18" viewBox="0 0 18 19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="12" rx="2"/><path d="M3 13Q1 13 1 11V3Q1 1 3 1H10Q12 1 12 3"/></svg>Скопировать</button></div><pre id="p${n}"></pre><button class="more" aria-controls="p${n}" aria-expanded="false">Развернуть полностью</button></div>
+ <h3>Проверка</h3>${checks(items)}</article>`)
+ const pre=$('#p'+n),box=pre.parentElement,more=box.querySelector('.more'),copy=box.querySelector('.copy'),original=copy.innerHTML
+ pre.textContent=prompt
+ more.onclick=()=>{
+ const open=box.classList.toggle('open')
+ more.setAttribute('aria-expanded',open)
+ more.textContent=open?'Свернуть':'Развернуть полностью'
+ if(!open&&box.getBoundingClientRect().top<0)box.scrollIntoView()
+ }
+ let timer
+ resetCopies.push(()=>{clearTimeout(timer);copy.innerHTML=original})
+ copy.onclick=async()=>{
+ const prompt=pre.textContent
+ clearTimeout(timer)
+ let ok=false
+ try{await navigator.clipboard.writeText(prompt);ok=true}catch{
+ const area=document.createElement('textarea')
+ area.value=prompt;area.style.cssText='position:fixed;top:0;opacity:0'
+ document.body.append(area);area.select()
+ try{ok=document.execCommand('copy')}catch{}
+ area.remove();copy.focus({preventScroll:true})
+ }
+ if(prompt!==pre.textContent)return
+ if(!ok){
+ if(!box.classList.contains('open'))more.click()
+ const r=document.createRange();r.selectNodeContents(pre)
+ getSelection().removeAllRanges();getSelection().addRange(r)
+ }
+ copy.textContent=ok?'Скопировано ✓':'Скопируй выделенный текст'
+ timer=setTimeout(()=>copy.innerHTML=original,2400)
+ }
+ if(n===1)$('#steps').insertAdjacentHTML('beforeend',`<aside class="card manual"><h2></h2>${checks(choices[0].tasks)}</aside>`)
+})
+$('#prep').innerHTML='<h2>Подготовь до урока</h2>'+checks(['Компьютер с Codex, вход в аккаунт ChatGPT выполнен','Сервер на Linux. Нужны адрес, имя пользователя и вход по SSH-ключу','Параметры зарубежного прокси. Адрес, порт, логин и пароль',choices[0].prep,'Телефон с доступом в интернет'])
+const inputs=all('input'),links=all('nav a'),sections=all('article')
+function update(){
+ const done=inputs.filter(c=>c.checked).length
+ $('#count').textContent='Пройдено '+done+' из '+inputs.length
+ $('#fill').style.width=100*done/inputs.length+'%'
+ all('.route a').forEach((a,i)=>a.classList.toggle('done',!sections[i].querySelector('input:not(:checked)')&&(i!==0||!$('.manual input:not(:checked)'))))
+}
+inputs.forEach((c,i)=>{c.checked=read('c'+i,0)===1;c.onchange=()=>{save('c'+i,+c.checked);update()}})
+update()
+let current=-1
+function highlight(){
+ const active=scrollY+innerHeight>=document.documentElement.scrollHeight-2?5:Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=Math.max(140,innerHeight*.32)))
+ if(active===current)return
+ links[current]?.removeAttribute('aria-current')
+ links[active].setAttribute('aria-current','step');current=active
+}
+// Обновляем только подписи и промты. Галочки и раскрытые блоки остаются на месте.
+select('agent',0,i=>{
+ const option=choices[i]
+ $('#partner').textContent=option.name
+ $('#artAgent').textContent=option.art
+ all('#prep label span')[3].textContent=option.prep
+ $('.manual h2').textContent=option.heading
+ all('.manual label span').forEach((span,j)=>span.textContent=option.tasks[j])
+ const active=lessonsFor(i===1)
+ sections.slice(0,4).forEach((section,j)=>{
+  const [,,name,why,,prompt,items]=active[j]
+  section.querySelector('h2').textContent=name
+  section.querySelector('p').textContent=why
+  section.querySelector('pre').textContent=prompt
+  section.querySelectorAll('label span').forEach((span,k)=>span.textContent=items[k])
+  resetCopies[j]()
+ })
+ highlight()
+})
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script>
+</body>
+</html>
